@@ -194,7 +194,7 @@ if(index===1 && area && !area.firstChild)area.innerHTML=model(data[Number(f.data
 f.classList.toggle('drawing',index===1);f.classList.toggle('geometry',index===2)
 f.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.view)===index))
 }
-const stock='<aside class="stock"><b>● Běžně skladem</b>Dostupnost konkrétního rozměru a množství si prosím ověřte před cestou.</aside>'
+const stock='<aside class="stock"><b>● Běžně skladem</b>Dostupnost konkrétního rozměru a množství doporučujeme ověřit předem.</aside>'
 const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const dim=['thick','breadth','lengths'].map(byId)
 const unique=a=>[...new Set(a)].sort((a,b)=>parseFloat(a)-parseFloat(b))
