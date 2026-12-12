@@ -100,7 +100,7 @@ for(const o of originals){
  data.push({...o,h,b,l,n,d,group})
  }
 }
-data.sort((a,b)=>a.w-b.w||Number(!!b.board)-Number(!!a.board)||a.k-b.k||a.group.localeCompare(b.group,'cs')||a.h-b.h||parseFloat(a.b)-parseFloat(b.b)||a.l-b.l)
+data.sort((a,b)=>a.w-b.w||Number(!!b.board)-Number(!!a.board)||a.k-b.k||a.group.localeCompare(b.group,'cs')||a.h-b.h||parseFloat(a.b)-parseFloat(b.b)||Number(a.b==='20+')-Number(b.b==='20+')||a.l-b.l)
 function renderPiece(o){
  const {w,b,h,l,live}=o,L=l*100, B=Number(b)
  const angle=.20,elev=.098,sa=Math.sin(angle),ca=Math.cos(angle),se=Math.sin(elev),ce=Math.cos(elev)
