@@ -25,9 +25,10 @@ function add(w,k,n,H,B,L,extra='',live=false){
 let v=!B.length,d=extra+' '+fmt(H)+' cm na tloušťku · '+(v?'různé šířky':fmt(B)+' cm na šířku')+' · délka '+fmt(L)+' m'
 data.push({w,k,n,H,B,L,v,live,d,t:v?'Zadejte celkovou šířku v metrech nebo plochu v m². Přidejte tloušťku a délku pro dodání.':'Uveďte tloušťku, šířku, délku a počet kusů.',h:H.includes(5.2)?5.2:H.includes(12)?12:H[0],b:v?20:B.includes(16)?16:B[0],l:L.includes(4)?4:L.at(-1)})}
 for(let w of [0,1,2,3,4]){
-if(w===0)for(let h=8;h<=34;h+=2)for(let b=h;b<=34;b+=2)add(w,0,'Trámy',[h],[b],b<=12?[3,4,5]:[3,4,5,6,8,10,12])
+if(w===0)for(let h=8;h<=34;h+=2)for(let b=h;b<=(h===8?10:34);b+=2)add(w,0,'Trámy',[h],[b],b<=12?[3,4,5]:[3,4,5,6,8,10,12])
 if(w===1)add(w,0,'Trámy',seq(8,32,2),seq(8,32,2),seq(1,12),'Na krovy a pergoly.')
 if(w===0){
+add(w,1,'Ohraněné fošny · stejná šířka',[8],seq(24,34,2),[3,4,5,6,8,10,12])
 for(let b of [10,12,14,16,18,20,'20+'])for(let l of long){
 const plus=b==='20+'
 data.push({w,k:2,board:true,n:plus?'Prkna 20+ cm × '+l+' m':'Prkno '+b+' cm × '+l+' m',d:plus?'Tloušťka 2,5 cm · délka '+l+' m. Různé šířky od 20 cm včetně. Jeden kus a výkres ukazují příklad šířky 22 cm.':'Tloušťka 2,5 cm · šířka '+b+' cm · délka '+l+' m.',tag:(plus?'Různě široká prkna tříděná 20+ ':'Coulová ohraněná prkna stejně široká ')+b+'x'+l+' '+b+'cm '+l+'m',t:plus?'Uveďte celkovou šířku nebo plochu a délku pro dodání. Přesnou šířku potvrdíme.':'Do poptávky napište smrkové prkno 2,5 × '+b+' cm, délka '+l+' m a počet kusů.',h:2.5,b,l,H:[2.5],B:[b],L:[l]})}
@@ -179,27 +180,35 @@ root.addEventListener('keydown',e=>{if(e.target.matches('[data-zoom]')&&['Enter'
 function beamArt(o){
  const {h,b,l,i}=o,L=l*100,seed=(h*31+b*71+l*53),cell=seed%6
  function view(close){
-  const a=close?.46:.265,e=close?.24:.12,u=Math.sin(a),v=-Math.cos(a)*Math.sin(e),x=Math.cos(a),y=u*Math.sin(e),z=Math.cos(e)
+  const a=close?.68:.32,e=close?.32:.145,u=Math.sin(a),v=-Math.cos(a)*Math.sin(e),x=Math.cos(a),y=u*Math.sin(e),z=Math.cos(e)
   const length=close?Math.min(L,Math.max(58,b*3)):L
   const factor=close?1:Math.pow(1200/L,.36)
   const span=(x*b+u*length)*factor,high=(y*b-v*length+z*h)*factor
   const w=Math.max(span,high*1.72)*1.055,H=w/1.72
   const tx=(w-x*b-u*length)/2,ty=(H-y*b-z*h-v*length)/2
   function face(matrix,A,B,end,shade,offset){
+   const pixel=end?1536:2164,rows=end?1024:727
+   const density=end?464/b:15.6
+   const sy=end?Math.floor(cell/3)*512+24+(464-B*density)/2:10+((seed*19+offset)%(rows-B*density-20))
+   const sx=end?cell%3*512+24:(seed*13+offset*2)%735
    const file=end?'cela':'bok'
-   const scale=end?286/b:Math.min(3.2,1150/A)
-   const sx=end?cell%3*320+17:8+(seed%19)
-   const sy=end?Math.floor(cell/3)*320+14+(286-B*scale)/2:40+((seed*19+offset)%560)
-   const box=[sx,sy,A*scale,B*scale].join(' ')
-   return `<g transform="matrix(${matrix} 0 0)"><rect width="${A}" height="${B}" fill="#dbb684"/><svg style="display:block;width:${A}px;height:${B}px;max-height:none;max-width:none" width="${A}" height="${B}" viewBox="${box}" preserveAspectRatio="none" overflow="hidden"><image href="${base}tram-${file}.webp" width="${end?960:1200}" height="${end?640:800}"/></svg><rect width="${A}" height="${B}" fill="${shade}" stroke="#593319" stroke-opacity=".35" stroke-width=".08"/></g>`
+   let surface='',at=0
+   for(let j=0;at<A-.00001;j++){
+    const start=j?0:sx,run=Math.min(A-at,(pixel-start)/density)
+    const mirror=j%2===1
+    const box=[mirror?pixel-run*density:start,sy,run*density,B*density].join(' ')
+    surface+=`<g transform="translate(${at+(mirror?run:0)} 0) scale(${mirror?-1:1} 1)"><svg style="display:block;width:${run}px;height:${B}px;max-height:none;max-width:none" width="${run}" height="${B}" viewBox="${box}" preserveAspectRatio="none" overflow="hidden"><image href="${base}tram-${file}-detail.webp" width="${pixel}" height="${rows}"/></svg></g>`
+    at+=run
+   }
+   return `<g transform="matrix(${matrix} 0 0)"><rect width="${A}" height="${B}" fill="#dbb684"/>${surface}<rect width="${A}" height="${B}" fill="${shade}" stroke="#593319" stroke-opacity=".28" stroke-width=".045"/><path d="M0 0H${A}" stroke="#fff1d2" stroke-opacity=".5" stroke-width=".075"/></g>`
   }
-  return `<svg class="beam" role="button" data-zoom tabindex="0" aria-label="Zvětšit – ${o.n}${close?', detail čela':''}" viewBox="0 0 ${w} ${H}"><g transform="translate(${tx} ${ty})">${face([u,v,x,y].join(' '),length,b,false,'#fff6df40',0)}<g transform="translate(${x*b} ${y*b})">${face([u,v,0,z].join(' '),length,h,false,'#613a1838',230)}</g>${face([x,y,0,z].join(' '),b,h,true,'#542d142b',0)}</g></svg>`
+  return `<svg class="beam" role="button" data-zoom tabindex="0" aria-label="Zvětšit – ${o.n}${close?', detail čela':''}" viewBox="0 0 ${w} ${H}"><g transform="translate(${tx} ${ty})">${face([u,v,x,y].join(' '),length,b,false,'#fff6df19',0)}<g transform="translate(${x*b} ${y*b})">${face([u,v,0,z].join(' '),length,h,false,'#5938214a',230)}</g>${face([x,y,0,z].join(' '),b,h,true,'#542d143a',0)}</g></svg>`
  }
- return `<figure class="board gallery beamCard" data-id="${i}">${view(false)}<div class="scalePiece">${view(true)}</div><div class="images"></div><figcaption><button aria-pressed="true" data-view="0">Celý trám</button><button aria-pressed="false" data-view="2">Detail čela</button><button aria-pressed="false" data-view="1">Výkres</button></figcaption>${profile(o)}</figure>`
+ return `<figure class="board gallery beamCard" data-id="${i}">${view(false)}<div class="scalePiece">${view(true)}</div><div class="images"></div><figcaption><button aria-pressed="true" data-view="0">${o.k===0?"Celý trám":"Celá fošna"}</button><button aria-pressed="false" data-view="2">Detail čela</button><button aria-pressed="false" data-view="1">Výkres</button></figcaption>${profile(o)}</figure>`
 }
 
 function art(o){
- if(o.w===0&&o.k===0)return beamArt(o)
+ if(o.w===0&&(o.k===0||o.k===1&&o.h===8&&!o.v&&o.b>=12))return beamArt(o)
  if(o.w===5)return serviceArt(o)
  if(o.k===4)return offcut(o)
  const stack=o.w===0&&o.board
@@ -276,7 +285,7 @@ function beamFilters(){
   const a=+dim[0].value,b=+dim[1].value
   for(const opt of s.options){
    const n=Number(opt.value)
-   opt.hidden=opt.disabled=!!(active&&opt.value&&(i<2?!(n>=8&&n<=34&&n%2===0):!((a&&b&&Math.max(a,b)<=12?[3,4,5]:[3,4,5,6,8,10,12]).includes(n))))
+   opt.hidden=opt.disabled=!!(active&&opt.value&&(i<2?!(n>=8&&n<=34&&n%2===0&&!(i===1&&(a===8&&n>=12||a>=12&&n===8))):!((a===8||b===8||a&&b&&Math.max(a,b)<=12?[3,4,5]:[3,4,5,6,8,10,12]).includes(n))))
   }
   if(s.selectedOptions[0]?.disabled)s.value=''
  }
