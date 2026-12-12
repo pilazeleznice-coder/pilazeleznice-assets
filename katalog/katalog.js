@@ -1,0 +1,203 @@
+(()=>{
+'use strict'
+const script=document.currentScript,base=new URL('.',script.src).href
+const host=document.createElement('div')
+script.before(host)
+const root=host.attachShadow({mode:'open'})
+root.innerHTML="<style>\n*{box-sizing:border-box}:host{display:block;text-align:left;margin:0;background:#f6f9f4;color:#123e2c;font:16px/1.5 Arial,sans-serif}main{max-width:1180px;margin:auto;padding:28px 4%}header{background:#124932;color:white;border-radius:24px;padding:34px 4% 58px;position:relative;overflow:hidden}header:after{content:'';position:absolute;right:-130px;top:-162px;width:540px;height:520px;transform:rotate(32deg);background:repeating-radial-gradient(ellipse 42% 34%,transparent 0 9px,#cbeb9b40 10px 11px,transparent 12px 17px);border-radius:44%;mask-image:linear-gradient(90deg,transparent,black)}small{font-size:12px;letter-spacing:2px;font-weight:bold;color:#d4efa8}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;margin:8px 0;line-height:1.15}header p{margin:0;color:#e0efde}header>*{position:relative;z-index:1}aside{position:relative;background:white;margin:-30px 3% 26px;padding:14px;box-shadow:0 6px 24px #153d2512;border-radius:18px;display:flex;gap:10px;flex-wrap:wrap}input,select,button,a{font:inherit;color:inherit;border:1px solid #d5e0d4;background:white;border-radius:11px;padding:11px 15px;cursor:pointer;text-decoration:none}input{min-width:0;width:100%;padding-left:44px;cursor:text}label{flex:2 1 270px;position:relative}label svg{position:absolute;top:13px;left:13px}select{flex:1 1 160px;min-width:0}button,a{font-weight:bold;font-size:14px}button:hover,a:hover{background:#dfefcf}nav,section,footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap}nav button{background:transparent;border:0;border-radius:28px}button[aria-pressed=true],a.primary{background:#164f37;color:white}output{margin-left:auto;font-size:14px;color:#516855}section{margin:30px 0 14px;gap:12px}section:after{content:'';height:1px;background:#d7e3d3;flex:1}h2,h3{margin:0;letter-spacing:-.03em}section b{background:#dfefd6;padding:2px 10px;border-radius:15px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px}article{border:1px solid #dce6d9;border-radius:18px;background:white;overflow:hidden;display:flex;flex-direction:column;max-width:540px}figure{margin:0;background:linear-gradient(145deg,#edf5e6,#dfecd7);display:grid;place-items:center;height:146px}figure svg{height:138px;max-width:100%}article>div{padding:18px 21px;display:flex;flex-direction:column;flex:1}h3{font-size:22px}p{color:#516556;margin:6px 0 18px}article button{margin-top:auto;text-align:left;background:none;border:0;border-top:1px solid #e4ebe0;padding:14px 0 0;border-radius:0}article button:hover{background:white;text-decoration:underline}span{float:right;font-size:20px;line-height:1}footer{margin-top:36px;background:#e1f0d7;padding:24px;border-radius:18px;gap:12px}footer strong{margin-right:auto}dialog{border:none;border-radius:20px;padding:26px;width:min(460px,94%);color:inherit}dialog::backdrop{background:#09291ed1}dialog button{float:right}dialog a{display:inline-block;margin:4px 0}a.primary:hover{background:#246646}\n@media(max-width:650px){main{padding:12px}header{padding:26px 18px 54px}aside{margin-bottom:16px;padding:10px}select{flex-basis:100%}nav button{padding:10px 12px}output{width:100%;padding:8px 4px 0}section{margin-top:18px}footer a{width:100%;text-align:center}}\n.price{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#e1f0d7;border-radius:16px;padding:18px 22px;margin-bottom:20px;font-size:15px}.price div{flex:1 1 320px}.price strong{display:block;font-size:19px;margin-bottom:3px}dialog .price{margin:0;padding:16px;gap:6px}.price a{text-align:center}@media(max-width:650px){.price a{width:100%}}figure{height:auto;display:flex;flex-direction:column;align-items:center;background:white;padding:14px 0 0}figure i{display:block;width:min(100%,216px);aspect-ratio:1;background-repeat:no-repeat}figure svg{width:100%;height:216px;display:none}figure.drawing svg{display:block}figure.drawing i{display:none}figure em{font:12px Arial;color:#5a705e;margin-top:6px;visibility:hidden}figure.drawing em{visibility:visible}figcaption{display:flex;padding:3px;border-radius:22px;background:#edf3e9;margin-top:9px}figure button,figure button:hover{float:none;border:0;border-radius:24px;padding:7px 14px;background:transparent;font-size:13px;text-decoration:none}figure button[aria-pressed=true]{background:#164f37;color:white}article>div{padding-top:0}.stock{display:block;margin:0 0 16px;box-shadow:none;padding:0;color:#526455;font-size:13px}.stock b{display:block;color:#226439;font-size:14px;margin-bottom:3px}dialog{width:min(520px,96%)}dialog figure i{width:min(100%,320px)}dialog figure svg{height:auto}dialog[open]{overscroll-behavior:contain}\n.images{width:100%;display:block;padding:0}\nfigure .images svg{display:none;width:100%;height:auto}\nfigure:not(.drawing) .images .view0,figure.drawing .images .view1{display:block}\nfigure small{color:#536b5f;font-size:12px;letter-spacing:0;font-weight:normal;margin:8px 0 15px}\nfieldset{border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;margin:12px 0 0;padding:0 12px}\nfieldset label{font-size:12px;font-weight:bold}\nfieldset select{display:block;width:100%;padding:8px 2px;font-size:14px;color:#153f30;opacity:1}\nfigure img{display:none;width:100%;height:216px;object-fit:contain}\nfigure.drawing img{display:block}\ndialog figure img{height:min(58vh,600px)}\nfigure i{clip-path:inset(1%);background-size:200% 100%;background-image:url(@BASE@odrezky.webp)}\narticle{min-width:0}article p{font-size:15px}dialog>button{position:sticky;top:0;z-index:2}\n.svc{padding:18px 20px;display:flex;align-items:center;gap:14px;background:#e8f2de;color:#174731;border-radius:0;margin:0 0 18px}.svc:after{display:none}.svc svg{width:64px;height:64px;background:#fff;border-radius:16px;padding:10px;flex-shrink:0}.svc b{font-size:13px;letter-spacing:.04em}dialog .svc{border-radius:16px;margin-top:14px}dialog h2{padding-right:36px}dialog p{line-height:1.55}.images{display:block;flex:none}article figure .images{padding:0}figure button[aria-pressed=true]:hover{color:white;background:#164f37}figure button:hover{color:#164f37}dialog>button{z-index:5}article>div>button{margin-top:auto}.images{display:none!important}figure.drawing .images,figure.geometry .images{display:block!important}figure.geometry i{display:none}figure .images svg.view0,figure .images svg.view1{display:none}figure.geometry .images svg.view0,figure.drawing .images svg.view1{display:block}figure figcaption button,figure figcaption button:hover{padding:8px 10px;font-size:13px}figure figcaption{max-width:100%;flex-wrap:wrap;justify-content:center}figure i.tile{clip-path:none;max-width:95%}figure small{text-align:center;padding:0 8px}figure:not(.drawing):not(.geometry) fieldset+small{font-size:0}figure:not(.drawing):not(.geometry) fieldset+small:after{content:\"Rozměry si prohlédnete v modelu a výkresu.\";font-size:12px}:host(:not(.ready)) main>aside,:host(:not(.ready)) nav,dialog:not([open]){display:none}summary{cursor:pointer;font-weight:bold}figure i{height:216px}dialog figure i{height:auto;aspect-ratio:1}figure.geometry i,figure.drawing i{display:none!important}figure.geometry .view1,figure.drawing .view0{display:none!important}figure .images:empty{display:none!important}fieldset{min-width:0}fieldset label{min-width:0}dialog{max-height:90vh;overflow:auto}.sizes{display:flex;gap:7px;flex-wrap:wrap}.sizes a{padding:7px 12px}.rowtitle{margin:26px 0 10px;font-size:19px;scroll-margin-top:15px}.board{padding:4px 0 15px}figure.board i.piece{width:100%;height:auto;aspect-ratio:16/9;background-size:contain;background-position:center;filter:drop-shadow(0 6px 4px #542c0d29);clip-path:none}figure.board .images{width:100%}:host(:not(.ready)) .board{padding-bottom:0}@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.board .p10-3{background-image:url(@BASE@smrk-10-3.webp)}.board .p10-4{background-image:url(@BASE@smrk-10-4.webp)}.board .p10-5{background-image:url(@BASE@smrk-10-5.webp)}.board .p12-3{background-image:url(@BASE@smrk-12-3.webp)}.board .p12-4{background-image:url(@BASE@smrk-12-4.webp)}.board .p12-5{background-image:url(@BASE@smrk-12-5.webp)}.board .p14-3{background-image:url(@BASE@smrk-14-3.webp)}.board .p14-4{background-image:url(@BASE@smrk-14-4.webp)}.board .p14-5{background-image:url(@BASE@smrk-14-5.webp)}.board .p16-3{background-image:url(@BASE@smrk-16-3.webp)}.board .p16-4{background-image:url(@BASE@smrk-16-4.webp)}.board .p16-5{background-image:url(@BASE@smrk-16-5.webp)}.board .p18-3{background-image:url(@BASE@smrk-18-3.webp)}.board .p18-4{background-image:url(@BASE@smrk-18-4.webp)}.board .p18-5{background-image:url(@BASE@smrk-18-5.webp)}.board .p20-3{background-image:url(@BASE@smrk-20-3.webp)}.board .p20-4{background-image:url(@BASE@smrk-20-4.webp)}.board .p20-5{background-image:url(@BASE@smrk-20-5.webp)}.board .p22-3{background-image:url(@BASE@smrk-22-3.webp)}.board .p22-4{background-image:url(@BASE@smrk-22-4.webp)}.board .p22-5{background-image:url(@BASE@smrk-22-5.webp)}aside.measures{display:block}.measures{display:flex;gap:8px;flex:1 1 66%;flex-wrap:wrap}.measures select{flex:1 1 100px}.measures:has([hidden]){display:none}.group,.pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.group{background:#e2efd9;padding:14px 18px;font-size:19px;border-radius:12px;margin:26px 0 15px;justify-content:space-between}.group b{color:#275434;font-size:14px;background:white;padding:3px 12px;border-radius:16px}.sizes{margin-top:20px}.pager{justify-content:center;margin:15px 0}.pager button:first-child{background:#174d35;color:white}.pager b{font-size:14px}figure.board .timber{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 3px #502d142a)}figure.drawing .timber{display:none}.grid{align-items:stretch}.rowtitle{font-size:16px}article h3{font-size:20px}.board .images{min-height:0}section h2{font-size:28px}.group,section{scroll-margin:12px}:host(:not(.ready)) .pager{display:none}:host(.ready) .notice{display:none}.notice{padding:14px;background:#fff2cd;border-radius:12px}footer{margin-bottom:20px}a[href=\"#top\"]{display:block;margin:10px auto;text-align:center;width:fit-content}@media(max-width:600px){.measures select{flex:1 1 85px;padding:8px 4px;font-size:13px}.group{font-size:16px}.measures{flex-basis:100%}}[hidden]{display:none!important}</style>\n<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs><image id=\"grain\" width=\"240\" height=\"80\" href=\"@BASE@smrk.webp\"/><image id=\"other\" width=\"324\" height=\"324\" href=\"@BASE@drevo.webp\"/><pattern patternUnits=\"userSpaceOnUse\" id=\"tex0\" width=\"240\" height=\"80\"><use href=\"#grain\" x=\"0\" y=\"0\"/></pattern><pattern patternUnits=\"userSpaceOnUse\" id=\"tex1\" width=\"160\" height=\"160\"><use href=\"#other\" x=\"-1\" y=\"-1\"/></pattern><pattern patternUnits=\"userSpaceOnUse\" id=\"tex2\" width=\"160\" height=\"160\"><use href=\"#other\" x=\"-163\" y=\"-1\"/></pattern><pattern patternUnits=\"userSpaceOnUse\" id=\"tex3\" width=\"160\" height=\"160\"><use href=\"#other\" x=\"-1\" y=\"-163\"/></pattern><pattern patternUnits=\"userSpaceOnUse\" id=\"tex4\" width=\"160\" height=\"160\"><use href=\"#other\" x=\"-163\" y=\"-163\"/></pattern></defs></svg><main id=\"top\"><header><small>PILA ŽELEZNICE</small><h1>Sortiment a služby</h1><p>Vyberte si řezivo podle dřeviny nebo najděte službu pro svou zakázku.</p></header>\n<aside><label><svg width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"9\" cy=\"9\" r=\"7\"/><path d=\"M14 14L21 21\"/></svg><input id=\"q\" type=\"search\" placeholder=\"Např. dubové fošny, hoblování…\" aria-label=\"Hledat\"></label><select id=\"wood\" aria-label=\"Dřevina\"></select><select id=\"kind\" aria-label=\"Druh řeziva\"></select><div class=\"measures\"><select id=\"thick\" aria-label=\"Tloušťka v centimetrech\"></select><select id=\"breadth\" aria-label=\"Šířka v centimetrech\"></select><select id=\"lengths\" aria-label=\"Délka v metrech\"></select></div><button id=\"clear\">Zrušit filtry</button></aside><div class=\"price\"><div><strong>Chcete znát přibližnou cenu?</strong>Podívejte se do našeho konfigurátoru nebo nám zašlete poptávku.</div><a class=\"primary\" href=\"https://www.pilazeleznice.cz/konfigurator-ceny/\">Spočítat cenu ↗</a><a href=\"https://www.pilazeleznice.cz/poptat/\">Zaslat poptávku ↗</a></div>\n<nav><button>Vše</button><button>Řezivo</button><button>Služby</button><output aria-live=\"polite\"></output></nav><p class=\"notice\">Zkrácená ukázka. Pro procházení všech rozměrů a výkresů otevřete stažený soubor v prohlížeči.</p><div id=\"list\"></div><footer><strong>Potřebujete poradit s výběrem?</strong><a href=\"tel:+420773214618\">+420 773 214 618</a><a class=\"primary\" href=\"https://www.pilazeleznice.cz/poptat/\">Nezávazná poptávka ↗</a></footer><a href=\"#top\">↑ Zpět k filtrům</a></main>\n<dialog><button data-close aria-label=\"Zavřít\">×</button><div id=\"info\"></div></dialog>\n".replaceAll('@BASE@',base)
+root.addEventListener('click',e=>{
+ const el=e.target.closest('button,a')
+ if(!el)return
+ const d=el.dataset
+ if(d.view!==undefined)switchView(el,+d.view)
+ if(d.detail!==undefined)detail(+d.detail)
+ if(d.group!==undefined)flip(+d.group,+d.page)
+ if(el.hasAttribute('data-close'))root.querySelector('dialog').close()
+ if(el.matches('a[href^="#"]')){e.preventDefault();root.getElementById(el.hash.slice(1))?.scrollIntoView()}
+})
+root.addEventListener('change',e=>{if(e.target.dataset.jump!==undefined)flip(+e.target.dataset.jump,+e.target.value)})
+const byId=id=>root.getElementById(id),wood=byId('wood'),kind=byId('kind'),q=byId('q'),info=byId('info'),list=byId('list');
+
+const W=['Smrk','Modřín','Dub','Borovice','Červený dub','Služby'],oldK=['Trámy','Fošny','Coulová prkna','Střešní latě','Odřezky','Stavební řezivo'],adj=['smrkové smrková smrkový','modřínové modřínová modřínový','dubové dubová dubový','borové borovicové','červeného dubu červený dub dubové',''],tips=['Uveďte průřez, délku a počet kusů. Přiložit můžete i rozpis prvků celé konstrukce.','Napište tloušťku, délku a požadovanou šířku. U různých šířek můžete uvést celkovou plochu v m².','Uveďte délku a šířku prken nebo plochu, kterou chcete pokrýt.','Pošlete průřez latí, jejich délku a počet kusů.','Napište požadované množství a způsob odběru.','Uveďte požadovaný druh řeziva, rozměry a množství. Možnosti výroby ověříme.']
+const data=[],K=['Trámy','Fošny','Prkna','Střešní latě','Odřezky'],long=[3,4,5],seq=(a,b,s=1)=>Array.from({length:1+(b-a)/s},(_,i)=>a+i*s),cz=x=>String(x).replace('.',','),fmt=a=>a.length>6?a[0]+'–'+a.at(-1):a.map(cz).join(' / ')
+function add(w,k,n,H,B,L,extra='',live=false){
+let v=!B.length,d=extra+' '+fmt(H)+' cm na tloušťku · '+(v?'různé šířky':fmt(B)+' cm na šířku')+' · délka '+fmt(L)+' m'
+data.push({w,k,n,H,B,L,v,live,d,t:v?'Zadejte celkovou šířku v metrech nebo plochu v m². Přidejte tloušťku a délku pro dodání.':'Uveďte tloušťku, šířku, délku a počet kusů.',h:H.includes(5.2)?5.2:H.includes(12)?12:H[0],b:v?20:B.includes(16)?16:B[0],l:L.includes(4)?4:L.at(-1)})}
+for(let w of [0,1,2,3,4]){
+if(w===0||w===1)add(w,0,'Trámy',seq(8,32,2),seq(8,32,2),seq(1,12),'Na krovy a pergoly.')
+if(w===0){
+for(let b of [10,12,14,16,18,20,'20+'])for(let l of long){
+const plus=b==='20+'
+data.push({w,k:2,board:true,n:'Prkno '+b+' cm × '+l+' m',d:'Tloušťka 2,5 cm · šířka '+b+' cm · délka '+l+' m.'+(plus?' Ilustrace a výkres ukazují příklad šířky 22 cm.':''),tag:'Coulová ohraněná prkna stejně široká '+b+'x'+l+' '+b+'cm '+l+'m',t:plus?'Uveďte celkovou šířku nebo plochu a délku pro dodání. Přesnou šířku potvrdíme.':'Do poptávky napište smrkové prkno 2,5 × '+b+' cm, délka '+l+' m a počet kusů.',h:2.5,b,l,H:[2.5],B:[b],L:[l]})}
+add(w,2,'Prkna různě široká · krátká',[2.5],[],[.8,1.2,1.6,2,2.5],'Coulová prkna.')
+for(let L of [long,[2]])add(w,3,'Střešní latě · '+(L.length>1?'3–5':'2')+' m',[4],[6],L,'Profil 6 × 4 cm.')
+for(let type of ['Zejt','Katr'])data.push({w,k:4,n:'Odřezky · '+type,d:type==='Katr'?'Palivové dřevo v balíku. Širší odřezky s kůrou a nepravidelnými okraji.':'Palivové dřevo v balíku. Převážně úzké, dlouhé pásky dřeva.',t:'Uveďte počet balíků a způsob odběru.'})
+}
+if(w===2||w===4){add(w,1,'Neohraněné fošny',[3.2,5.2],[],long,'Truhlářské řezivo.',true);continue}
+add(w,2,'Prkna různě široká · 3–5 m',[2.5],[],long,'Coulová prkna.')
+for(let m=0;m<3;m++)add(w,1,['Ohraněné fošny · stejná šířka','Ohraněné fošny · různá šířka','Neohraněné fošny'][m],w===3?[3.2,4,5.2,6]:[3.2,4,5.2,6,8],m?[]:seq(10,22,2),seq(2,12),'',m===2)
+}
+data.push({w:0,k:1,n:'Fošny · 5 cm',H:[5],B:[],L:[3,4,5,6],h:5,b:20,l:4,v:true,d:'V ceníku je uvedeno 5 cm, v konfigurátoru 5,2 cm. Přesnou tloušťku a šířku ověřte při poptávce.',t:'Uveďte požadovaný rozměr a množství. Další délky po dohodě.',verify:true})
+for(let [n,d,t] of [
+['Výroba na zakázku','Vazby na střechy, pergoly, další konstrukce i sériová výroba.','Přiložte výkres nebo rozpis prvků s rozměry a počty kusů.'],
+['Hoblování','Vyhlazení jedné nebo více stran řeziva.','Uveďte počet stran a požadovaný rozměr po opracování.'],
+['Sražení hran','Úprava ostrých hran řeziva.','Označte hrany, které chcete srazit.'],
+['Zaříznutí na míru','Zkrácení řeziva na požadovanou délku.','Pošlete seznam délek a počet kusů.'],
+['Impregnace dřeva','Ošetření dřeva namáčením v hnědém přípravku Bochemit.','Přidejte rozměry a množství řeziva.'],
+...['2','4'].map(x=>['Pořez ze '+x+' stran','Zpracování vlastní kulatiny do průměru 75 cm včetně předání odřezků.','Dopravu kulatiny na pilu zajišťujete vy. Uveďte dřevinu, průměry, délky a požadované řezivo.']),
+['Doprava autem B+E','Rozvoz s přívěsem pro řezivo do délky 9 m.','Uveďte adresu, objem a možnost ruční vykládky.'],
+['Doprava traktorem','Přeprava dlouhého řeziva a větších zakázek včetně možnosti vykládky čelním nakladačem.','Uveďte místo dodání, nejdelší kus a prostor pro vykládku.']
+])data.push({w:5,k:5,n,d,t})
+data.forEach((o,i)=>o.i=i)
+
+const photos=[base+'katr.webp',base+'zejt.webp']
+wood.add(new Option('Všechny dřeviny',''));kind.add(new Option('Všechny druhy řeziva',''));W.slice(0,5).forEach((v,i)=>wood.add(new Option(v,i)));K.forEach((v,i)=>kind.add(new Option(v,i)));kind.add(new Option('Prkna se stejnou šířkou','boards'))
+const services=[
+['Zakázková výroba','M5 32L32 10L59 32M12 27V54H52V27M12 32H52L32 15L12 32M32 14V32M19 54V33M45 54V33','Podle vašeho rozpisu nařežeme dřevo na krov, pergolu nebo jinou konstrukci. Připravíme i sérii stejných dílů.','Každý prvek rozepište na samostatný řádek. Uveďte, které díly chcete hoblovat, impregnovat nebo zkrátit na přesnou délku. Termín potvrdíme podle rozsahu zakázky.','Například 6 smrkových sloupků 12 × 12 cm, délka 2,5 m, hoblování ze čtyř stran. Přiložte seznam dalších prvků a požadovaný termín.'],
+['Povrchová úprava','M5 41H58L53 49H10ZM15 41L20 30H43L49 41M24 30L15 14L21 11L33 30M39 29Q39 12 50 16Q57 20 48 30M7 55H56','Vybrané strany řeziva ohoblujeme dohladka. Povrch se pak snáze brousí a natírá.','U pohledového trámu můžete vybrat jen viditelné strany. Hoblováním se ubírá materiál, proto rozlište výchozí rozměr a požadovaný rozměr po opracování.','Uveďte počet stran, konečný rozměr a počet kusů. U jednostranného hoblování označte konkrétní plochu.'],
+['Opracování hran','M8 28L17 19H42V55H8ZM8 28L25 10L34 2H58V39L42 55M17 19L34 2M42 19L58 2M13 34H36V49','Ostré podélné hrany trámů, prken nebo fošen seřízneme do úzké šikmé plošky.','Sražení se hodí například na přístupné hrany sloupků pergoly. Pokud bude některá hrana ve spoji, označte ji v nákresu, aby zůstala podle vašeho zadání.','Napište, které hrany chcete srazit, na kolika kusech a v jaké délce. Pomůže i jednoduchý náčrt průřezu.'],
+['Přesná délka','M5 13H59V27H5ZM14 13V20M23 13V23M32 13V20M41 13V23M50 13V20M6 38H35V52H6ZM43 38H58V52H43ZM39 32V58','Řezivo zkrátíme na délky podle vašeho seznamu. Zaříznutí lze domluvit předem i na počkání.','Pokud z jednoho delšího kusu potřebujete více kratších dílů, uveďte délku každého hotového kusu. Při rozvržení řezů počítáme i s materiálem, který ubere pila.','Například 8 prken o délce 185 cm a 4 prkna o délce 90 cm. Přidejte průřez a dřevinu.'],
+['Ochrana dřeva','M32 5Q15 25 15 33A17 17 0 0 0 49 33Q49 25 32 5ZM23 33Q23 40 30 42M6 41V57H58V41','Řezivo namáčíme do hnědého impregnačního přípravku Bochemit. Dřevo po ošetření změní odstín.','Při namáčení zůstává řezivo v lázni přibližně 30 minut. Pokud má být část zakázky bez impregnace, označte tyto položky zvlášť. U dlouhých dílů předem ověříme možnost ošetření.','Uveďte dřevinu, průřezy, délky a počty kusů. Napište, zda chcete řezivo také ohoblovat nebo zaříznout.'],
+['Vlastní kulatina','M14 15Q32 0 50 15V49Q32 64 14 49ZM14 7V57M50 7V57M32 21A11 11 0 1 1 31.9 21M32 28A4 4 0 1 1 31.9 28','Z vlastní kulatiny získáte prizmu se dvěma protilehlými rovnými plochami. Další dvě strany si ponechají přirozený oblý tvar.','Přijímáme klády do průměru 75 cm. Dopravu kulatiny na pilu si zajišťujete sami. Spolu s nařezaným dřevem dostanete i odřezky.','Napište dřevinu, počet klád, jejich průměry a délky. Přidejte požadovanou vzdálenost mezi rovnými plochami.'],
+['Vlastní kulatina','M12 12H52V52H12ZM5 12H59M5 52H59M12 5V59M52 5V59M32 18A14 14 0 1 1 31.9 18M32 25A7 7 0 1 1 31.9 25','Kulatinu ořežeme ze čtyř stran a připravíme hraněné řezivo podle dohodnutého rozpisu.','Maximální průměr klády je 75 cm. Kulatinu přivezete na pilu po domluvě. Výsledné rozměry závisí na průměru a tvaru klád. Odřezky předáme spolu s řezivem.','Uveďte dřevinu, počet, průměry a délky klád. Přiložte seznam požadovaných průřezů, délek a kusů.'],
+['Rozvoz řeziva','M4 23H36V43H22M10 43H4V23M36 28H48L59 38V43H54M42 43H36M42 29V37H57M16 37A6 6 0 1 1 15.9 37M48 37A6 6 0 1 1 47.9 37M5 17H46M5 11H46','Autem s přívěsem vozíme řezivo do délky 9 m. Na místě počítejte s ruční vykládkou.','Rozvoz autem nabízíme do 50 km podle trasy a objemu nákladu. U větší dodávky si zajistěte dostatek lidí na vykládku. Termín a místo složení domluvíme předem.','Pošlete přesnou adresu, délku nejdelšího kusu, objem nákladu a informaci, zda je u místa vykládky prostor pro auto s přívěsem.'],
+['Rozvoz řeziva','M18 29A13 13 0 1 1 17.9 29M18 37A5 5 0 1 1 17.9 37M49 39A8 8 0 1 1 48.9 39M12 29V12H31L36 31H55V41M31 44H40M8 12H35M45 30V19M15 25H34','Traktorem s vlekem dopravíme dlouhé trámy a objemnější zakázky. Lze domluvit složení čelním nakladačem.','Traktor využíváme zejména u řeziva nad 9 m nebo větších objemů do vzdálenosti 20 km. Možnost strojní vykládky závisí na přístupu a prostoru pro manipulaci.','Uveďte adresu, délku nejdelšího kusu a objem. Popište příjezd, šířku vjezdu a místo složení. Připište, zda potřebujete nakladač.']
+]
+data.filter(o=>o.w===5).forEach((o,j)=>{let [tag,path,d,more,t]=services[j];Object.assign(o,{tag,path,d,more,t})})
+function serviceArt(o){return `<header class="svc"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${o.path}"/></svg><b>${o.tag}</b></header>`}
+
+function model(o){
+let {w,h,b,l,live}=o,B=b==='20+'?22:b,L=l*100
+let [base,dark,light]=[['#e6b778','#ae723f','#ffebc5'],['#cf7941','#914b26','#ffce91'],['#af8054','#775033','#e4c195'],['#e3a873','#965e39','#ffe2ad'],['#c18162','#804334','#f5c5a6']][w]
+let a=.39,e=.24,S=Math.sin,C=Math.cos
+function project(x,y,z){return [x*C(a)+y*S(a),x*S(a)*S(e)-y*C(a)*S(e)-z*C(e)]}
+let scale=Math.min(306/(B*C(a)+L*S(a)+5),165/((B*S(a)+L*C(a))*S(e)+h*C(e)+4))
+function p(x,y,z){let [u,v]=project(x-B/2,y-L/2,z-h/2);return (164+u*scale).toFixed(2)+','+(94+v*scale).toFixed(2)}
+let edge=(y,r)=>r*B+(live?B*.05*(S(y/L*17+r)+.5*S(y/L*33+r*3)):0)
+let path=(r,z)=>seq(0,40).map(j=>p(edge(j*L/40,r),j*L/40,z))
+let poly=(arr,c)=>'<polygon points="'+arr.join(' ')+'" fill="'+c+'" stroke="'+dark+'" stroke-width=".45"/>'
+let svg=poly([...path(0,h),...path(1,h).reverse()],light)+poly([...path(1,0),...path(1,h).reverse()],live?'#78482c':base)
+for(let side=0;side<2;side++)for(let j=1;j<42;j++){
+let f=j/43,points=seq(0,26).map(t=>{let y=t*L/26,g=f+.013*S(t*.5+j*.21)+.006*S(t*.82+j);return side?p(edge(y,1),y,g*h):p(edge(y,0)*(1-g)+edge(y,1)*g,y,h)})
+svg+='<polyline points="'+points.join(' ')+'" stroke="'+(j%3?dark:light)+'" stroke-width="'+(.25+j%5*.12)+'" opacity=".39" fill="none"/>'
+}
+let A=edge(0,0),D=edge(0,1)
+svg+=poly([p(A,0,0),p(D,0,0),p(D,0,h),p(A,0,h)],base)
+for(let j=1;j<15;j++)svg+='<path d="M'+p(A,0,h*j/16)+' Q'+p(B/2,0,h*j/19)+' '+p(D,0,h*j/16)+'" fill="none" stroke="'+dark+'" opacity=".65" stroke-width=".55"/>'
+let s=Math.min(102/B,73/h),X=165-B*s/2,Y=116-h*s/2
+let rect=live?'M'+X+' '+Y+'h'+B*s+'l-3 '+h*s+'H'+(X+3)+'Z':'M'+X+' '+Y+'h'+B*s+'v'+h*s+'H'+X+'Z'
+let drawing=`<g stroke="#235840" stroke-width="1.25" fill="#ecf4e7"><rect x="28" y="34" width="274" height="${274*h/L}"/><path d="M28 13v17m274 0V13M28 22H302M24 26l8 -8M298 26l8 -8"/><path d="${rect}"/><path fill="none" d="M${X} ${Y+h*s+3}V174M${X+B*s} ${Y+h*s+3}V174M${X} 168h${B*s}m-4 4l8 -8M${X-4} 172l8 -8M${330-X+3} ${Y}H238M${330-X+3} ${Y+h*s}H238M232 ${Y}v${h*s}m-4 4l8 -8M228 ${Y+4}l8 -8"/></g><g font-size="13" fill="#163e2c" text-anchor="middle"><text x="165" y="15">Délka ${cz(l)} m</text><text x="165" y="191">Šířka ${cz(B)} cm</text><text x="276" y="112">Tloušťka</text><text x="276" y="129">${cz(h)} cm</text><text x="59" y="119">Průřez</text></g>`
+if(274*h/L>36)drawing=drawing.replace('<rect x="28"', '<rect transform="translate('+ (165*(1-36*L/(274*h)))+' 0) scale('+(36*L/(274*h))+' 1)" x="28"').replace('height="'+274*h/L+'"','height="36"').replace('M28 13v17m274 0V13M28 22H302M24 26l8 -8M298 26l8 -8','M'+(165-18*L/h)+' 13v17m'+36*L/h+' 0V13M'+(165-18*L/h)+' 22h'+36*L/h)
+return [svg,drawing].map((s,i)=>'<svg class="view'+i+'" viewBox="0 0 330 200" role="img" aria-label="'+(i?'Výkres':'3D model')+' '+cz(h)+' × '+B+' cm, délka '+cz(l)+' m">'+s+'</svg>').join('')
+}
+const originals=data.splice(0)
+for(const o of originals){
+ if(!o.H||o.board){data.push({...o,group:o.board?'Prkna se stejnou šířkou':o.w===5?'Služby':'Odřezky'});continue}
+ for(const h of o.H)for(const b of (o.v?[20]:o.B))for(const l of o.L){
+ const group=o.k===3?'Střešní latě':o.k===2?'Prkna různě široká':o.n
+ const n=['Trám','Fošna','Prkno','Střešní lať'][o.k]+' '+cz(h)+(o.v?' cm':' × '+b+' cm')+' · '+cz(l)+' m'
+ const d=(o.verify?'Tloušťku 5 cm z ceníku ověřte před objednáním. ':'')+(o.v?'Různá šířka. Ukázka a výkres počítají s 20 cm.':o.k===0?'Stavební řezivo na krovy a pergoly.':o.k===3?'Profil 6 × 4 cm pro laťování střech.':'Ohraněné řezivo se stejnou šířkou.')
+ data.push({...o,h,b,l,n,d,group})
+ }
+}
+data.sort((a,b)=>a.w-b.w||Number(!!b.board)-Number(!!a.board)||a.k-b.k||a.group.localeCompare(b.group,'cs')||a.h-b.h||parseFloat(a.b)-parseFloat(b.b)||a.l-b.l)
+function renderPiece(o){
+ const {w,b,h,l,live}=o,L=l*100, B=Number(b)
+ const angle=.20,elev=.098,sa=Math.sin(angle),ca=Math.cos(angle),se=Math.sin(elev),ce=Math.cos(elev)
+ const scale=297/(ca*32+sa*(o.k===0||o.k===1&&o.w!==2&&o.w!==4?1200:500))
+ const u=scale*sa,v=-scale*ca*se,x=scale*ca,y=scale*sa*se,z=scale*ce
+ const X=(330-u*L-x*B)/2,Y=(186-v*L-y*B-z*h)/2
+ const edge=(t,j)=>B*(j+(live?.04*Math.sin(t*.078+j)+.02*Math.sin(t*.18):0))
+ const points=(j,height)=>seq(0,live?36:1).map(i=>{let t=i*L/(live?36:1);return t+','+(height===null?edge(t,j):height)})
+ const side=seq(0,live?36:1).map(i=>{let t=i*L/(live?36:1);return [t*u+x*edge(t,1),t*v+y*edge(t,1)]})
+ const front=(height)=>side.map(([a,c])=>a+','+(c+height))
+ const top=[...points(0,null),...points(1,null).reverse()].join(' ')
+ let grain=''
+ for(let i=1;i<=12;i++)grain+='<path d="M0 '+h*i/13+'q'+B/2+' '+Math.sin(i*.27)*h*.18+' '+B+' 0" fill="none" stroke="#79431b" stroke-width=".08" opacity=".58"/>'
+ return `<svg class="timber" viewBox="0 0 330 186" role="img" aria-label="${W[w]} · ${o.n}"><g transform="translate(${X} ${Y})"><g transform="matrix(${u} ${v} ${x} ${y} 0 0)"><polygon fill="${['#efd1a1','#d6844a','#b58151','#ebbd87','#d89978'][w]}" points="${top}"/><polygon fill="url(#tex${w})" points="${top}"/></g><polygon points="${front(0).concat(front(z*h).reverse()).join(' ')}" fill="${live?'#784822':['#c79455','#b45f32','#906037','#ce9160','#ad6b49'][w]}"/><g transform="matrix(${x} ${y} 0 ${z} 0 0)"><rect width="${B}" height="${h}" fill="${['#e3ac6a','#d28445','#b98756','#e5ad76','#cc8965'][w]}"/>${grain}</g></g></svg>`
+}
+function art(o){
+ if(o.w===5)return serviceArt(o)
+ if(o.k===4)return offcut(o)
+ const image=o.board?'<i class="piece p'+(o.b==='20+'?22:o.b)+'-'+o.l+'" role="img" aria-label="'+o.d+'"></i>':renderPiece(o)
+ return '<figure class="board" data-id="'+o.i+'">'+image+'<div class="images"></div><figcaption><button aria-pressed="true" data-view="0">3D ilustrace</button><button aria-pressed="false" data-view="1">Výkres</button></figcaption></figure>'
+}
+function offcut(o){
+if(o.k===4)return `<figure><i style="background-position:${o.n.includes('Katr')?0:100}% 50%" role="img" aria-label="${o.n}"></i><img alt="${o.n} na pile" src="${photos[o.n.includes('Katr')?0:1]}"><figcaption><button aria-pressed="true" data-view="0">3D ilustrace</button><button aria-pressed="false" data-view="1">Foto z pily</button></figcaption><small>Rozměry kusů v balíku se liší.</small></figure>`
+}
+function switchView(btn,index){
+const f=btn.closest('figure')
+const area=f.querySelector('.images')
+if(index && area && !area.firstChild)area.innerHTML=model(data[Number(f.dataset.id)])
+f.classList.toggle('drawing',index===1);f.classList.toggle('geometry',index===2)
+f.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',j===index))
+}
+const stock='<aside class="stock"><b>● Běžně skladem</b>Dostupnost konkrétního rozměru a množství si prosím ověřte před cestou.</aside>'
+const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+const dim=['thick','breadth','lengths'].map(byId)
+const unique=a=>[...new Set(a)].sort((a,b)=>parseFloat(a)-parseFloat(b))
+for(const [i,s] of dim.entries()){
+ s.add(new Option(['Tloušťka','Šířka','Délka'][i],''))
+ for(const val of unique(data.filter(o=>o.H&&(!o.v||i!==1)).map(o=>[o.h,o.b,o.l][i])))s.add(new Option(cz(val)+(i===2?' m':' cm'),val))
+ if(i===1)s.add(new Option('Různá','var'))
+}
+const tidy=t=>norm(t).replace(/(\d)\.(?=\d)/g,'$1,').replace(/(\d)\s*(cm|m)\b/g,'$1$2').replace(/\s*[x×]\s*(?=\d)/g,'x')
+let counter=0;const families=[]
+for(const o of data){
+ o.i=counter++
+ const id=W[o.w]+' – '+o.group
+ let g=families.find(f=>f.id===id)
+ if(!g){g={id,w:o.w,label:o.group,num:families.length,rows:[]};families.push(g)}
+ g.rows.push(o)
+ const a=cz(o.h),b=o.v?'':o.b,l=cz(o.l)
+ o.search=tidy([W[o.w],adj[o.w],o.n,o.group,o.d,o.tag,o.more,K[o.k],o.k===3?'lať 6x4':o.k===2?'coulová prkna':o.k===4?'balík':'',o.H?[a+'cm',b+'cm',l+'m',a+'x'+b,b+'x'+l,a+'x'+b+'x'+l,a+'x'+b+'cm',a+'x'+b+'x'+l+'m'].join(' '):''].join(' '))
+}
+let mode=0;const tabs=[...root.querySelectorAll('nav button')]
+function availability(o){return o.w===5||o.verify?'':o.k===4||o.board||o.k===3?stock:'<aside class="stock"><b>Ověřit dostupnost</b>Rozměr a množství potvrdíme na dotaz.</aside>'}
+function cards(rows){return '<div class="grid">'+rows.map(o=>'<article>'+art(o)+'<div><h3>'+o.n+'</h3><p>'+o.d+'</p>'+availability(o)+'<button data-detail="'+o.i+'">Zobrazit detail <span>→</span></button></div></article>').join('')+'</div>'}
+function body(g){
+ let rows=g.hits,size=g.rows[0].board?21:12,offset=g.page*size,show=g.full?rows.slice(offset,offset+size):[rows[0],rows[Math.floor(rows.length/2)],rows.at(-1)]
+ let html=''
+ for(let o of show){
+ let label=!g.full?'':o.board?'Šířka '+o.b+' cm':o.k===0||o.k===1?'Průřez '+cz(o.h)+(o.v?' cm · různá šířka':' × '+o.b+' cm'):''
+ if(label!==g.last){if(html!==''&&g.batch.length)html+=cards(g.batch);g.batch=[];if(label)html+='<h3 class="rowtitle">'+label+'</h3>';g.last=label}
+ g.batch.push(o)
+ }
+ html+=cards(g.batch);g.last=null;g.batch=[]
+ const btn=(action,text)=>'<button data-group="'+g.num+'" data-page="'+action+'">'+text+'</button>'
+ if(g.full&&rows.length>size)html='<div class="pager"><label>Stránka <select aria-label="Přejít na stránku" data-jump="'+g.num+'">'+Array.from({length:Math.ceil(rows.length/size)},(_,j)=>'<option value="'+j+'" '+(g.page===j?'selected':'')+'>'+(j+1)+' · '+rows[j*size].n+'</option>').join('')+'</select></label></div>'+html
+ if(rows.length>size)html+='<div class="pager">'+(!g.full?btn(0,'Všechny varianty ('+rows.length+')'):((g.page?btn(g.page-1,'← Předchozí'):'')+'<b>'+(offset+1)+'–'+Math.min(offset+size,rows.length)+' z '+rows.length+'</b>'+(offset+size<rows.length?btn(g.page+1,'Další →'):'')+btn(-1,'Sbalit')) )+'</div>'
+ return html
+}
+function flip(i,page){
+ let g=families[i];g.full=page>=0;g.page=Math.max(0,page)
+ byId('body'+i).innerHTML=body(g)
+ byId('group'+i).scrollIntoView({block:'start'})
+}
+function render(){
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',mode===i))
+ for(const s of [wood,kind,...dim])s.hidden=mode===2
+ let terms=tidy(q.value.trim()).split(/\s+/),count=0,sections='',links='',last=-1
+ for(const g of families){
+ let rows=g.hits=g.rows.filter(o=>(!mode||(mode===2)===(o.w===5))&&(!wood.value||wood.value==o.w)&&(!kind.value||kind.value==o.k||kind.value==='boards'&&o.board)&&dim.every((sel,i)=>!sel.value||sel.value==[o.h,o.v?'var':o.b,o.l][i])&&terms.every(t=>(t.includes('x')||/^\d/.test(t)?o.search.split(/\s+/).some(part=>part===t||part.startsWith(t+'x')||part===t+'cm'||part===t+'m'):o.search.includes(t))))
+ if(!rows.length)continue
+ count+=rows.length;g.full=g.w===5||g.rows[0].board||rows.length<=12;g.page=0;g.last=null;g.batch=[]
+ if(g.w!==last){last=g.w;links+='<a href="#wood'+last+'">'+W[last]+'</a>';sections+='<section id="wood'+last+'"><h2>'+W[last]+'</h2></section>'}
+ sections+='<div class="group" id="group'+g.num+'"><strong>'+g.label+'</strong><b>'+rows.length+'</b></div><div id="body'+g.num+'">'+body(g)+'</div>'
+ }
+ root.querySelector('output').textContent='Počet variant · '+count.toLocaleString('cs')
+ list.innerHTML=sections?'<div class="sizes">'+links+'</div>'+sections:'<h2>Žádná shoda</h2><p>Zkuste změnit rozměry nebo zrušte filtry.</p>'
+}
+function reset(){for(const s of [wood,kind,...dim])s.value=''}
+tabs.forEach((b,i)=>b.onclick=()=>{mode=i;if(i!==1)reset();render()})
+byId('clear').onclick=()=>{q.value='';tabs[0].click()}
+q.oninput=render;for(const s of [wood,kind,...dim])s.onchange=render
+render();host.classList.add('ready')
+function detail(i){let {w,n,d,t}=data[i];info.innerHTML=W[w]+' · '+data[i].group+'<h2>'+n+'</h2>'+art(data[i])+availability(data[i])+'<p>'+d+'</p>'+(w===5?'<strong>Jak služba probíhá</strong><p>'+data[i].more+'</p>':'')+'<strong>Co uvést do poptávky</strong><p>'+t+'</p><div class="price"><div><strong>Chcete znát přibližnou cenu?</strong>Podívejte se do našeho konfigurátoru nebo nám zašlete poptávku.</div><a class="primary" href="https://www.pilazeleznice.cz/konfigurator-ceny/">Spočítat cenu ↗</a><a href="https://www.pilazeleznice.cz/poptat/">Zaslat poptávku ↗</a></div>';const dlg=root.querySelector('dialog');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');root.querySelector('dialog').scrollTop=0}
+
+const ld=document.createElement('script')
+ld.type='application/ld+json'
+ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name:'Sortiment a služby Pily Železnice',inLanguage:'cs',mainEntity:{'@type':'ItemList',itemListElement:data.map((o,i)=>({'@type':'ListItem',position:i+1,item:o.w===5?{'@type':'Service',name:o.n,description:o.d+' '+o.more,provider:{'@type':'Organization',name:'Pila Železnice'}}:{'@type':'Product',name:W[o.w]+' – '+o.group+' – '+o.n,description:o.d,material:W[o.w],category:o.group}}))}})
+document.head.append(ld)
+
+})()
