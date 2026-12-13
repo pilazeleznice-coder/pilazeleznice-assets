@@ -54,7 +54,14 @@ for(let [n,d,t] of [
 data.forEach((o,i)=>o.i=i)
 
 const photos=[base+'katr.webp',base+'zejt.webp']
-wood.add(new Option('Všechny dřeviny',''));kind.add(new Option('Všechny druhy řeziva',''));W.slice(0,5).forEach((v,i)=>wood.add(new Option(v,i)));K.forEach((v,i)=>kind.add(new Option(v,i)));kind.add(new Option('Prkna se stejnou šířkou','boards'));kind.add(new Option('Prkna různých šířek od 20 cm','mixed20'))
+wood.add(new Option('Všechny dřeviny',''));kind.add(new Option('Všechny druhy řeziva',''));W.slice(0,5).forEach((v,i)=>wood.add(new Option(v,i)));K.forEach((v,i)=>{
+ kind.add(new Option(i===2?'Prkna – všechna':v,i))
+ if(i===2){
+  kind.add(new Option('Stejně široká prkna','boards'))
+  kind.add(new Option('Různě široká prkna','mixed'))
+  kind.add(new Option('Různě široká prkna – pouze 20+ cm','mixed20'))
+ }
+})
 const services=[
 ['Zakázková výroba','M5 32L32 10L59 32M12 27V54H52V27M12 32H52L32 15L12 32M32 14V32M19 54V33M45 54V33','Podle vašeho rozpisu nařežeme dřevo na krov, pergolu nebo jinou konstrukci. Připravíme i sérii stejných dílů.','Každý prvek rozepište na samostatný řádek. Uveďte, které díly chcete hoblovat, impregnovat nebo zkrátit na přesnou délku. Termín potvrdíme podle rozsahu zakázky.','Například 6 smrkových sloupků 12 × 12 cm, délka 2,5 m, hoblování ze čtyř stran. Přiložte seznam dalších prvků a požadovaný termín.'],
 ['Povrchová úprava','M5 41H58L53 49H10ZM15 41L20 30H43L49 41M24 30L15 14L21 11L33 30M39 29Q39 12 50 16Q57 20 48 30M7 55H56','Vybrané strany řeziva ohoblujeme dohladka. Povrch se pak snáze brousí a natírá.','U pohledového trámu můžete vybrat jen viditelné strany. Hoblováním se ubírá materiál, proto rozlište výchozí rozměr a požadovaný rozměr po opracování.','Uveďte počet stran, konečný rozměr a počet kusů. U jednostranného hoblování označte konkrétní plochu.'],
@@ -298,6 +305,13 @@ function beamFilters(){
    const n=Number(opt.value)
    opt.hidden=opt.disabled=!!(active&&opt.value&&(i<2?!(n>=8&&n<=34&&n%2===0&&!(i===1&&(a===8&&n>=12||a>=12&&n===8))):!((a===8||b===8||a&&b&&Math.max(a,b)<=12?[3,4,5]:[3,4,5,6,8,10,12]).includes(n))))
   }
+  if(['boards','mixed','mixed20','2'].includes(kind.value)){
+   const widths=kind.value==='boards'?['10','12','14','16','18','20']:kind.value==='2'?['10','12','14','16','18','20','var','20+']:['var','20+']
+   for(const opt of s.options)if(opt.value){
+    const valid=i===0?opt.value==='2.5':i===1?widths.includes(opt.value):([3,4,5].includes(+opt.value)||(['mixed','2'].includes(kind.value)&&(!wood.value||wood.value==='0')&&dim[1].value!=='20+'&&(!dim[1].value||dim[1].value==='var')&&[.8,1.2,1.6,2,2.5].includes(+opt.value)))
+    opt.hidden=opt.disabled=!valid
+   }
+  }
   if(s.selectedOptions[0]?.disabled)s.value=''
  }
 }
@@ -309,7 +323,7 @@ function render(){
  for(const s of [wood,kind,...dim])s.hidden=mode===2
  let terms=tidy(q.value.trim()).split(/\s+/),count=0,sections='',links='',last=-1
  for(const g of families){
- let rows=g.hits=g.rows.filter(o=>(!mode||(mode===2)===(o.w===5))&&(!wood.value||wood.value==o.w)&&(!kind.value||kind.value==o.k||kind.value==='boards'&&o.board&&o.b!=='20+'||kind.value==='mixed20'&&o.b==='20+')&&((o.w===0&&o.k===0&&dim.every((sel,i)=>!sel.value||sel.value==[o.b,o.h,o.l][i]))||dim.every((sel,i)=>!sel.value||i===1&&sel.value==='var'&&o.b==='20+'||sel.value==[o.h,o.v?'var':o.b,o.l][i]))&&terms.every(t=>(t.includes('x')||/^\d/.test(t)?o.search.split(/\s+/).some(part=>part===t||part.startsWith(t+'x')||part===t+'cm'||part===t+'m'):o.search.includes(t))))
+ let rows=g.hits=g.rows.filter(o=>(!mode||(mode===2)===(o.w===5))&&(!wood.value||wood.value==o.w)&&(!kind.value||kind.value==o.k||kind.value==='boards'&&o.board&&o.b!=='20+'||kind.value==='mixed'&&o.k===2&&(o.v||o.b==='20+')||kind.value==='mixed20'&&o.b==='20+')&&((o.w===0&&o.k===0&&dim.every((sel,i)=>!sel.value||sel.value==[o.b,o.h,o.l][i]))||dim.every((sel,i)=>!sel.value||i===1&&sel.value==='var'&&o.b==='20+'||sel.value==[o.h,o.v?'var':o.b,o.l][i]))&&terms.every(t=>(t.includes('x')||/^\d/.test(t)?o.search.split(/\s+/).some(part=>part===t||part.startsWith(t+'x')||part===t+'cm'||part===t+'m'):o.search.includes(t))))
  if(!rows.length)continue
  count+=rows.length;g.full=g.w===5||g.rows[0].board||rows.length<=12;g.page=0;g.last=null;g.batch=[]
  if(g.w!==last){last=g.w;links+='<a href="#wood'+last+'">'+W[last]+'</a>';sections+='<section id="wood'+last+'"><h2>'+W[last]+'</h2></section>'}
