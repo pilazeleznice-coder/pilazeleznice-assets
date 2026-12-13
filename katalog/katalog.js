@@ -132,6 +132,7 @@ let [a,j]=live?(w===4?[1,1]:[2,w]):k===0?[0,w===0?0:5]:k===3?[0,3]:k===2?(w===3?
 let x=a===1?100*j:j%3*50,y=a===1?0:Math.floor(j/3)*(a===0?50:100)
 return `<i class="tile a${a}" style="background-position:${x}% ${y}%" role="img" aria-label="${W[w]} – ${o.group}, ilustrační obrázek"></i>`
 }
+let profileId=0
 function profile(o){
  const width=o.b==='20+'?22:+o.b, height=o.h
  const long=o.k===0||o.k===1&&o.w!==2&&o.w!==4
@@ -139,8 +140,9 @@ function profile(o){
  const beam=o.k===0,b=beam?Math.min(width,height):width,h=beam?Math.max(width,height):height
  const scale=beam?1.52:1.62,fw=b*scale,fh=h*scale,x=42-fw/2,y=(beam?28:26)-fh/2
  const cell=(h*31+b*71+o.l*53)%6,density=464/Math.max(h,b)
- const box=[cell%3*512+24+(464-b*density)/2,Math.floor(cell/3)*512+24+(464-h*density)/2,b*density,h*density].join(' ')
- const face=beam?`<svg x="${x}" y="${y}" viewBox="${box}" preserveAspectRatio="none" style="display:block;width:${fw}px;height:${fh}px;max-width:none;max-height:none;overflow:hidden"><image href="${base}tram-cela-detail.webp" width="1536" height="1024"/></svg><rect x="${x}" y="${y}" width="${fw}" height="${fh}" fill="${o.w===1?'#ad411165':'#542d141d'}" stroke="#996036" stroke-width=".55"/>`:`<rect x="${x}" y="${y}" width="${fw}" height="${fh}" fill="url(#tex${o.w})"/>`
+ const box=[cell%3*512+24+(464-b*density)/2,Math.floor(cell/3)*512+24+(464-h*density)/2,b*density,h*density]
+ const clipId='endgrain-'+(++profileId)
+ const face=beam?`<defs><clipPath id="${clipId}"><rect x="${x}" y="${y}" width="${fw}" height="${fh}"/></clipPath></defs><g clip-path="url(#${clipId})"><image x="${x-box[0]*scale/density}" y="${y-box[1]*scale/density}" width="${1536*scale/density}" height="${1024*scale/density}" href="${base}tram-cela-detail.webp"/></g><rect x="${x}" y="${y}" width="${fw}" height="${fh}" fill="${o.w===1?'#ad411165':'#542d141d'}" stroke="#996036" stroke-width=".55"/>`:`<rect x="${x}" y="${y}" width="${fw}" height="${fh}" fill="url(#tex${o.w})"/>`
  const color=['#f5d399','#d8874b','#b98b60','#ebbb87','#d99c7e'][o.w]
  const caption=o.b==='20+'?'20+':o.v?'cca '+width:width
  return `<svg class="profile" viewBox="0 0 310 78" role="img" aria-label="Průřez ${cz(height)} × ${caption} cm, délka ${cz(o.l)} m">
