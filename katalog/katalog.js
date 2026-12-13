@@ -25,7 +25,7 @@ function add(w,k,n,H,B,L,extra='',live=false){
 let v=!B.length,d=extra+' '+fmt(H)+' cm na tloušťku · '+(v?'různé šířky':fmt(B)+' cm na šířku')+' · délka '+fmt(L)+' m'
 data.push({w,k,n,H,B,L,v,live,d,t:v?'Zadejte celkovou šířku v metrech nebo plochu v m². Přidejte tloušťku a délku pro dodání.':'Uveďte tloušťku, šířku, délku a počet kusů.',h:H.includes(5.2)?5.2:H.includes(12)?12:H[0],b:v?20:B.includes(16)?16:B[0],l:L.includes(4)?4:L.at(-1)})}
 for(let w of [0,1,2,3,4]){
-if(w===0)for(let h=8;h<=34;h+=2)for(let b=h;b<=(h===8?10:34);b+=2)add(w,0,'Trámy',[h],[b],b<=12?[3,4,5]:[3,4,5,6,8,10,12])
+if(w===0)for(let h=8;h<=34;h+=2)for(let b=h;b<=(h===8?10:34);b+=2)add(w,0,'Trámy',[h],[b],b<=12?[3,4,5,6]:[3,4,5,6,8,10,12])
 if(w===1)add(w,0,'Trámy',seq(8,32,2),seq(8,32,2),seq(1,12),'Na krovy a pergoly.')
 if(w===0){
 add(w,1,'Ohraněné fošny · stejná šířka',[8],seq(24,34,2),[3,4,5,6,8,10,12])
@@ -110,7 +110,7 @@ for(const o of originals){
  data.push({...o,h,b,l,n,d,group})
  }
 }
-data.sort((a,b)=>a.w-b.w||Number(!!b.board)-Number(!!a.board)||a.k-b.k||a.group.localeCompare(b.group,'cs')||a.h-b.h||parseFloat(a.b)-parseFloat(b.b)||Number(a.b==='20+')-Number(b.b==='20+')||a.l-b.l)
+data.sort((a,b)=>a.w-b.w||Number(!!b.board)-Number(!!a.board)||a.k-b.k||a.group.localeCompare(b.group,'cs')||(a.k===0?a.h*a.b-b.h*b.b:0)||a.h-b.h||parseFloat(a.b)-parseFloat(b.b)||Number(a.b==='20+')-Number(b.b==='20+')||a.l-b.l)
 function renderPiece(o){
  const {w,b,h,l,live}=o,L=l*100, B=Number(b)
  const angle=.20,elev=.098,sa=Math.sin(angle),ca=Math.cos(angle),se=Math.sin(elev),ce=Math.cos(elev)
@@ -275,12 +275,22 @@ for(const o of data){
 }
 let mode=0;const tabs=[...root.querySelectorAll('nav button')]
 const uncommonStock=stock.replace('class="stock"','class="stock uncommon"').replace('● Běžně skladem','Méně běžné')
+const regularBeams=new Set(['10x14','10x16','10x18','12x14','12x16','12x20','14x14','16x16','18x18','20x20'])
 function availability(o){
+ if(o.w===0&&o.k===0&&o.l>=3&&o.l<=6&&(Math.max(o.h,o.b)<=12||regularBeams.has(o.h+'x'+o.b)))return stock
  if(o.w===0&&o.board&&[14,18,20].includes(o.b))return uncommonStock
  return o.w===5||o.verify?'':o.k===4||o.board||o.k===3?stock:'<aside class="stock"><b>Ověřit dostupnost</b>Rozměr a množství potvrdíme na dotaz.</aside>'}
 function cards(rows){return '<div class="grid">'+rows.map(o=>'<article>'+art(o)+'<div><h3>'+o.n+'</h3><p>'+o.d+'</p>'+availability(o)+'<button data-detail="'+o.i+'">'+(o.n==='Doprava'?'Otevřít mapu dopravy':'Zobrazit detail')+' <span>→</span></button></div></article>').join('')+'</div>'}
 function body(g){
- let rows=g.hits,size=g.rows[0].board?21:12,offset=g.page*size,show=g.full?rows.slice(offset,offset+size):[rows[0],rows[Math.floor(rows.length/2)],rows.at(-1)]
+ const rows=g.hits,size=g.rows[0].board?21:12,beam=rows[0].k===0
+ const starts=[0]
+ for(let j=size;j<rows.length;){
+  if(beam)while(j<rows.length&&rows[j].h===rows[j-1].h&&rows[j].b===rows[j-1].b)j++
+  if(j<rows.length)starts.push(j)
+  j+=size
+ }
+ const offset=starts[g.page],end=starts[g.page+1]??rows.length
+ const show=g.full?rows.slice(offset,end):beam?rows.filter(o=>o.h===rows[0].h&&o.b===rows[0].b):[rows[0],rows[Math.floor(rows.length/2)],rows.at(-1)]
  let html=''
  for(let o of show){
  let label=!g.full?'':o.board?'Šířka '+o.b+' cm':o.k===0||o.k===1?'Průřez '+cz(o.h)+(o.v?' cm · různá šířka':' × '+o.b+' cm'):''
@@ -289,8 +299,8 @@ function body(g){
  }
  html+=cards(g.batch);g.last=null;g.batch=[]
  const btn=(action,text)=>'<button data-group="'+g.num+'" data-page="'+action+'">'+text+'</button>'
- if(g.full&&rows.length>size)html='<div class="pager"><label>Stránka <select aria-label="Přejít na stránku" data-jump="'+g.num+'">'+Array.from({length:Math.ceil(rows.length/size)},(_,j)=>'<option value="'+j+'" '+(g.page===j?'selected':'')+'>'+(j+1)+' · '+rows[j*size].n+'</option>').join('')+'</select></label></div>'+html
- if(rows.length>size)html+='<div class="pager">'+(!g.full?btn(0,'Všechny varianty ('+rows.length+')'):((g.page?btn(g.page-1,'← Předchozí'):'')+'<b>'+(offset+1)+'–'+Math.min(offset+size,rows.length)+' z '+rows.length+'</b>'+(offset+size<rows.length?btn(g.page+1,'Další →'):'')+btn(-1,'Sbalit')) )+'</div>'
+ if(g.full&&starts.length>1)html='<div class="pager"><label>Stránka <select aria-label="Přejít na stránku" data-jump="'+g.num+'">'+starts.map((start,j)=>'<option value="'+j+'" '+(g.page===j?'selected':'')+'>'+(j+1)+' · '+rows[start].n+'</option>').join('')+'</select></label></div>'+html
+ if(starts.length>1)html+='<div class="pager">'+(!g.full?btn(0,'Všechny varianty ('+rows.length+')'):((g.page?btn(g.page-1,'← Předchozí'):'')+'<b>'+(offset+1)+'–'+end+' z '+rows.length+'</b>'+(end<rows.length?btn(g.page+1,'Další →'):'')+btn(-1,'Sbalit')) )+'</div>'
  return html
 }
 function flip(i,page){
@@ -314,7 +324,7 @@ function beamFilters(){
   const a=+dim[0].value,b=+dim[1].value
   for(const opt of s.options){
    const n=Number(opt.value)
-   opt.hidden=opt.disabled=!!(active&&opt.value&&(i<2?!(n>=8&&n<=34&&n%2===0&&!(i===1&&(a===8&&n>=12||a>=12&&n===8))):!((a===8||b===8||a&&b&&Math.max(a,b)<=12?[3,4,5]:[3,4,5,6,8,10,12]).includes(n))))
+   opt.hidden=opt.disabled=!!(active&&opt.value&&(i<2?!(n>=8&&n<=34&&n%2===0&&!(i===1&&(a===8&&n>=12||a>=12&&n===8))):!((a===8||b===8||a&&b&&Math.max(a,b)<=12?[3,4,5,6]:[3,4,5,6,8,10,12]).includes(n))))
   }
   if(['boards','mixed','mixed20','2'].includes(kind.value)){
    const widths=kind.value==='boards'?['10','12','14','16','18','20']:kind.value==='2'?['10','12','14','16','18','20','var','20+']:['var','20+']
