@@ -99,7 +99,7 @@ for(const o of originals){
  for(const h of o.H)for(const b of (o.v?[20]:o.B))for(const l of o.L){
  const group=o.k===3?'Střešní latě':o.k===2?'Prkna různě široká':o.n
  const n=['Trám','Fošna','Prkno','Střešní lať'][o.k]+' '+cz(h)+(o.v?' cm':' × '+b+' cm')+' · '+cz(l)+' m'
- const d=(o.verify?'Tloušťku 5 cm z ceníku ověřte před objednáním. ':'')+(o.v?'Různá šířka. Ukázka a výkres počítají s 20 cm.':o.k===0?'Stavební řezivo na krovy a pergoly.':o.k===3?'Profil 6 × 4 cm pro laťování střech.':'Ohraněné řezivo se stejnou šířkou.')
+ const d=(o.verify?'Tloušťku 5 cm z ceníku ověřte před objednáním. ':'')+(o.v&&o.k===2?'Různé šířky · tloušťka 2,5 cm · délka '+cz(l)+' m. Jeden kus a výkres ukazují příklad šířky 20 cm.':o.v?'Různá šířka. Ukázka a výkres počítají s 20 cm.':o.k===0?'Stavební řezivo na krovy a pergoly.':o.k===3?'Profil 6 × 4 cm pro laťování střech.':'Ohraněné řezivo se stejnou šířkou.')
  data.push({...o,h,b,l,n,d,group})
  }
 }
@@ -129,13 +129,13 @@ function profile(o){
  const width=o.b==='20+'?22:+o.b, height=o.h
  const long=o.k===0||o.k===1&&o.w!==2&&o.w!==4
  const length=o.l*198/(long?12:5)
- const x=42-width*.81,y=26-height*.81
+ const x=42-width*.81,y=26-height*.81,turn=o.k===0&&width>height?'rotate(90 42 26)':''
  const color=['#f5d399','#d8874b','#b98b60','#ebbb87','#d99c7e'][o.w]
  const caption=o.b==='20+'?'20+':o.v?'cca '+width:width
  return `<svg class="profile" viewBox="0 0 310 78" role="img" aria-label="Průřez ${cz(height)} × ${caption} cm, délka ${cz(o.l)} m">
  <g stroke="#d7e4d8" stroke-width="1"><path d="M86 10v58M98 26H296" stroke-dasharray="3 3"/><path d="M98 21v10M296 21v10"/></g>
- <g fill="${color}" stroke="#9b6b42" stroke-width=".6"><rect x="${x}" y="${y}" width="${width*1.62}" height="${height*1.62}"/><rect x="98" y="${26-width*.61}" width="${length}" height="${width*1.22}" rx=".6"/></g>
- <g fill="url(#tex${o.w})"><rect x="${x}" y="${y}" width="${width*1.62}" height="${height*1.62}"/><rect x="98" y="${26-width*.61}" width="${length}" height="${width*1.22}"/></g>
+ <g fill="${color}" stroke="#9b6b42" stroke-width=".6"><rect transform="${turn}" x="${x}" y="${y}" width="${width*1.62}" height="${height*1.62}"/><rect x="98" y="${26-width*.61}" width="${length}" height="${width*1.22}" rx=".6"/></g>
+ <g fill="url(#tex${o.w})"><rect transform="${turn}" x="${x}" y="${y}" width="${width*1.62}" height="${height*1.62}"/><rect x="98" y="${26-width*.61}" width="${length}" height="${width*1.22}"/></g>
  <g fill="#244d37" text-anchor="middle" font-size="12" font-weight="bold"><text x="42" y="68">${cz(height)} × ${caption} cm</text><text x="197" y="68">Délka ${cz(o.l)} m</text></g></svg>`
 }
 function enlarge(target){
@@ -178,43 +178,51 @@ function enlarge(target){
 root.addEventListener('keydown',e=>{if(e.target.matches('[data-zoom]')&&['Enter',' '].includes(e.key)){e.preventDefault();enlarge(e.target)}})
 
 function beamArt(o){
- const {h,b,l,i}=o,L=l*100,seed=(h*31+b*71+l*53),cell=seed%6
+ const {l,i}=o,L=l*100,beam=o.k===0,larch=o.w===1
+ const b=beam?Math.min(o.h,o.b):o.b,h=beam?Math.max(o.h,o.b):o.h
  function view(close){
   const a=close?.68:.32,e=close?.32:.145,u=Math.sin(a),v=-Math.cos(a)*Math.sin(e),x=Math.cos(a),y=u*Math.sin(e),z=Math.cos(e)
   const length=close?Math.min(L,Math.max(58,b*3)):L
   const factor=close?1:Math.pow(1200/L,.36)
-  const span=(x*b+u*length)*factor,high=(y*b-v*length+z*h)*factor
+  const count=beam&&!close?3:1,pitch=b+Math.max(2,b*.14),total=b+(count-1)*pitch
+  const span=(x*total+u*length)*factor,high=(y*total-v*length+z*h)*factor
   const w=Math.max(span,high*1.72)*1.055,H=w/1.72
-  const tx=(w-x*b-u*length)/2,ty=(H-y*b-z*h-v*length)/2
+  const tx=(w-x*total-u*length)/2,ty=(H-y*total-z*h-v*length)/2
+  function timber(j){
+  const seed=h*31+b*71+l*53+j*137,cell=seed%6
   function face(matrix,A,B,end,shade,offset){
-   const pixel=end?1536:2164,rows=end?1024:727
-   const density=end?464/b:15.6
+   const pixel=end?1536:larch?1254:2164,rows=end?1024:larch?620:727
+   const density=end?464/Math.max(h,b):larch?11:15.6
    const sy=end?Math.floor(cell/3)*512+24+(464-B*density)/2:10+((seed*19+offset)%(rows-B*density-20))
-   const sx=end?cell%3*512+24:(seed*13+offset*2)%735
-   const file=end?'cela':'bok'
+   const sx=end?cell%3*512+24+(464-b*density)/2:(seed*13+offset*2)%735
+   const file=larch&&!end?'wood1':'tram-'+(end?'cela':'bok')+'-detail'
    let surface='',at=0
    for(let j=0;at<A-.00001;j++){
     const start=j?0:sx,run=Math.min(A-at,(pixel-start)/density)
     const mirror=j%2===1
     const box=[mirror?pixel-run*density:start,sy,run*density,B*density].join(' ')
-    surface+=`<g transform="translate(${at+(mirror?run:0)} 0) scale(${mirror?-1:1} 1)"><svg style="display:block;width:${run}px;height:${B}px;max-height:none;max-width:none" width="${run}" height="${B}" viewBox="${box}" preserveAspectRatio="none" overflow="hidden"><image href="${base}tram-${file}-detail.webp" width="${pixel}" height="${rows}"/></svg></g>`
+    surface+=`<g transform="translate(${at+(mirror?run:0)} 0) scale(${mirror?-1:1} 1)"><svg style="display:block;width:${run}px;height:${B}px;max-height:none;max-width:none" width="${run}" height="${B}" viewBox="${box}" preserveAspectRatio="none" overflow="hidden"><image href="${base}${file}.webp" width="${pixel}" height="${rows}"/></svg></g>`
     at+=run
    }
    return `<g transform="matrix(${matrix} 0 0)"><rect width="${A}" height="${B}" fill="#dbb684"/>${surface}<rect width="${A}" height="${B}" fill="${shade}" stroke="#593319" stroke-opacity=".28" stroke-width=".045"/><path d="M0 0H${A}" stroke="#fff1d2" stroke-opacity=".5" stroke-width=".075"/></g>`
   }
-  return `<svg class="beam" role="button" data-zoom tabindex="0" aria-label="Zvětšit – ${o.n}${close?', detail čela':''}" viewBox="0 0 ${w} ${H}"><g transform="translate(${tx} ${ty})">${face([u,v,x,y].join(' '),length,b,false,'#fff6df19',0)}<g transform="translate(${x*b} ${y*b})">${face([u,v,0,z].join(' '),length,h,false,'#5938214a',230)}</g>${face([x,y,0,z].join(' '),b,h,true,'#542d143a',0)}</g></svg>`
+  return `<g transform="translate(${tx+x*pitch*j} ${ty+y*pitch*j})">${face([u,v,x,y].join(' '),length,b,false,'#fff6df19',0)}<g transform="translate(${x*b} ${y*b})">${face([u,v,0,z].join(' '),length,h,false,'#5938214a',230)}</g>${face([x,y,0,z].join(' '),b,h,true,larch?'#ad411165':'#542d143a',0)}</g>`
+  }
+  return `<svg class="beam" role="button" data-zoom tabindex="0" aria-label="Zvětšit – ${o.n}${close?', detail čela':beam?', tři kusy':''}" viewBox="0 0 ${w} ${H}">${Array.from({length:count},(_,j)=>timber(j)).join('')}</svg>`
  }
- return `<figure class="board gallery beamCard" data-id="${i}">${view(false)}<div class="scalePiece">${view(true)}</div><div class="images"></div><figcaption><button aria-pressed="true" data-view="0">${o.k===0?"Celý trám":"Celá fošna"}</button><button aria-pressed="false" data-view="2">Detail čela</button><button aria-pressed="false" data-view="1">Výkres</button></figcaption>${profile(o)}</figure>`
+ return `<figure class="board gallery beamCard" data-id="${i}">${view(false)}<div class="scalePiece">${view(true)}</div><div class="images"></div><figcaption><button aria-pressed="true" data-view="0">${o.k===0?"3 trámy":"Celá fošna"}</button><button aria-pressed="false" data-view="2">Detail čela</button><button aria-pressed="false" data-view="1">Výkres</button></figcaption>${profile(o)}</figure>`
 }
 
 function art(o){
- if(o.w===0&&(o.k===0||o.k===1&&o.h===8&&!o.v&&o.b>=12))return beamArt(o)
+ if(o.k===0||o.w===0&&o.k===1&&o.h===8&&!o.v&&o.b>=12)return beamArt(o)
  if(o.w===5)return serviceArt(o)
  if(o.k===4)return offcut(o)
- const stack=o.w===0&&o.board
+ const mixed=o.k===2&&o.v
+ const stack=mixed||o.w===0&&o.board
  const width=o.b==='20+'?22:o.b
- const cover=stack?`<img data-zoom role="button" tabindex="0" title="Zvětšit obrázek" class="stack" alt="Hráň smrkových prken – ${o.d}" src="${base}hran-v3-${width}-${o.l}.webp">`:tile(o)
- const image=stack?`<img data-zoom role="button" tabindex="0" title="Zvětšit obrázek" loading="lazy" alt="Smrkové prkno ${width} cm × ${o.l} m${o.b==='20+'?' – příklad šířky':''}" src="${base}kus-v3-${width}-${o.l}.webp">`:renderPiece(o)
+ const variant=mixed?'mix-'+o.w:'v3-'+width
+ const cover=stack?`<img data-zoom role="button" tabindex="0" title="Zvětšit obrázek" class="stack" alt="${W[o.w]} – hráň prken – ${o.d}" src="${base}hran-${variant}-${o.l}.webp">`:tile(o)
+ const image=stack?`<img data-zoom role="button" tabindex="0" title="Zvětšit obrázek" loading="lazy" alt="${W[o.w]} – prkno ${width} cm × ${o.l} m${o.b==='20+'?' – příklad šířky':''}" src="${base}kus-${variant}-${o.l}.webp">`:renderPiece(o)
  return '<figure class="board gallery" data-id="'+o.i+'">'+cover+'<div class="scalePiece">'+image+'</div><div class="images"></div><figcaption><button aria-pressed="true" data-view="0">'+(stack?'Hráň':'Dřevina')+'</button><button aria-pressed="false" data-view="2">Jeden kus</button><button aria-pressed="false" data-view="1">Výkres</button></figcaption>'+profile(o)+'</figure>'
 }
 function offcut(o){
@@ -223,7 +231,10 @@ if(o.k===4)return `<figure><i style="background-position:${o.n.includes('Katr')?
 function switchView(btn,index){
 const f=btn.closest('figure')
 const area=f.querySelector('.images')
-if(index===1 && area && !area.firstChild)area.innerHTML=model(data[Number(f.dataset.id)])
+if(index===1 && area && !area.firstChild){
+ const item=data[Number(f.dataset.id)]
+ area.innerHTML=model(item.k===0&&item.b>item.h?{...item,h:item.b,b:item.h}:item)
+}
 f.classList.toggle('drawing',index===1);f.classList.toggle('geometry',index===2)
 f.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.view)===index))
 }
