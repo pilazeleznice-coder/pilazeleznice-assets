@@ -25,7 +25,7 @@ function add(w,k,n,H,B,L,extra='',live=false){
 let v=!B.length,d=extra+' '+fmt(H)+' cm na tloušťku · '+(v?'různé šířky':fmt(B)+' cm na šířku')+' · délka '+fmt(L)+' m'
 data.push({w,k,n,H,B,L,v,live,d,t:v?'Zadejte celkovou šířku v metrech nebo plochu v m². Přidejte tloušťku a délku pro dodání.':'Uveďte tloušťku, šířku, délku a počet kusů.',h:H.includes(5.2)?5.2:H.includes(12)?12:H[0],b:v?20:B.includes(16)?16:B[0],l:L.includes(4)?4:L.at(-1)})}
 for(let w of [0,1,2,3,4]){
-if(w===0)for(let h=8;h<=34;h+=2)for(let b=h;b<=(h===8?10:34);b+=2)add(w,0,'Trámy',[h],[b],b<=12?[3,4,5,6]:[3,4,5,6,8,10,12])
+if(w===0)for(let h=8;h<=34;h+=2)for(let b=h;b<=(h===8?10:34);b+=2)add(w,0,'Trámy',[h],[b],b<=12?[3,4,5]:[3,4,5,6,8,10,12])
 if(w===1)add(w,0,'Trámy',seq(8,32,2),seq(8,32,2),seq(1,12),'Na krovy a pergoly.')
 if(w===0){
 add(w,1,'Ohraněné fošny · stejná šířka',[8],seq(24,34,2),[3,4,5,6,8,10,12])
@@ -325,7 +325,7 @@ function beamFilters(){
   const a=+dim[0].value,b=+dim[1].value
   for(const opt of s.options){
    const n=Number(opt.value)
-   opt.hidden=opt.disabled=!!(active&&opt.value&&(i<2?!(n>=8&&n<=34&&n%2===0&&!(i===1&&(a===8&&n>=12||a>=12&&n===8))):!((a===8||b===8||a&&b&&Math.max(a,b)<=12?[3,4,5,6]:[3,4,5,6,8,10,12]).includes(n))))
+   opt.hidden=opt.disabled=!!(active&&opt.value&&(i<2?!(n>=8&&n<=34&&n%2===0&&!(i===1&&(a===8&&n>=12||a>=12&&n===8))):!((a===8||b===8||a&&b&&Math.max(a,b)<=12?[3,4,5]:[3,4,5,6,8,10,12]).includes(n))))
   }
   if(['boards','mixed','mixed20','2'].includes(kind.value)){
    const widths=kind.value==='boards'?['10','12','14','16','18','20']:kind.value==='2'?['10','12','14','16','18','20','var','20+']:['var','20+']
