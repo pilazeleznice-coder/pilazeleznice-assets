@@ -136,13 +136,17 @@ function profile(o){
  const width=o.b==='20+'?22:+o.b, height=o.h
  const long=o.k===0||o.k===1&&o.w!==2&&o.w!==4
  const length=o.l*198/(long?12:5)
- const x=42-width*.81,y=26-height*.81,turn=o.k===0&&width>height?'rotate(90 42 26)':''
+ const beam=o.k===0,b=beam?Math.min(width,height):width,h=beam?Math.max(width,height):height
+ const scale=beam?1.52:1.62,fw=b*scale,fh=h*scale,x=42-fw/2,y=(beam?28:26)-fh/2
+ const cell=(h*31+b*71+o.l*53)%6,density=464/Math.max(h,b)
+ const box=[cell%3*512+24+(464-b*density)/2,Math.floor(cell/3)*512+24+(464-h*density)/2,b*density,h*density].join(' ')
+ const face=beam?`<svg x="${x}" y="${y}" viewBox="${box}" preserveAspectRatio="none" style="display:block;width:${fw}px;height:${fh}px;max-width:none;max-height:none;overflow:hidden"><image href="${base}tram-cela-detail.webp" width="1536" height="1024"/></svg><rect x="${x}" y="${y}" width="${fw}" height="${fh}" fill="${o.w===1?'#ad411165':'#542d141d'}" stroke="#996036" stroke-width=".55"/>`:`<rect x="${x}" y="${y}" width="${fw}" height="${fh}" fill="url(#tex${o.w})"/>`
  const color=['#f5d399','#d8874b','#b98b60','#ebbb87','#d99c7e'][o.w]
  const caption=o.b==='20+'?'20+':o.v?'cca '+width:width
  return `<svg class="profile" viewBox="0 0 310 78" role="img" aria-label="Průřez ${cz(height)} × ${caption} cm, délka ${cz(o.l)} m">
  <g stroke="#d7e4d8" stroke-width="1"><path d="M86 10v58M98 26H296" stroke-dasharray="3 3"/><path d="M98 21v10M296 21v10"/></g>
- <g fill="${color}" stroke="#9b6b42" stroke-width=".6"><rect transform="${turn}" x="${x}" y="${y}" width="${width*1.62}" height="${height*1.62}"/><rect x="98" y="${26-width*.61}" width="${length}" height="${width*1.22}" rx=".6"/></g>
- <g fill="url(#tex${o.w})"><rect transform="${turn}" x="${x}" y="${y}" width="${width*1.62}" height="${height*1.62}"/><rect x="98" y="${26-width*.61}" width="${length}" height="${width*1.22}"/></g>
+ <g fill="${color}" stroke="#9b6b42" stroke-width=".6"><rect x="${x}" y="${y}" width="${fw}" height="${fh}"/><rect x="98" y="${26-(beam?h:width)*.61}" width="${length}" height="${(beam?h:width)*1.22}" rx=".6"/></g>
+ <g fill="url(#tex${o.w})">${face}<rect x="98" y="${26-(beam?h:width)*.61}" width="${length}" height="${(beam?h:width)*1.22}"/></g>
  <g fill="#244d37" text-anchor="middle" font-size="12" font-weight="bold"><text x="42" y="68">${cz(height)} × ${caption} cm</text><text x="197" y="68">Délka ${cz(o.l)} m</text></g></svg>`
 }
 function enlarge(target){
@@ -191,10 +195,11 @@ function beamArt(o){
   const a=close?.68:.32,e=close?.32:.145,u=Math.sin(a),v=-Math.cos(a)*Math.sin(e),x=Math.cos(a),y=u*Math.sin(e),z=Math.cos(e)
   const length=close?Math.min(L,Math.max(58,b*3)):L
   const factor=close?1:Math.pow(1200/L,.36)
-  const count=beam&&!close?3:1,pitch=b+Math.max(2,b*.14),total=b+(count-1)*pitch
-  const span=(x*total+u*length)*factor,high=(y*total-v*length+z*h)*factor
+  const pyramid=beam&&!close,count=pyramid?3:1,pitch=b+Math.max(.7,b*.07),total=pyramid?b+pitch:b
+  const rise=pyramid?z*h:0
+  const span=(x*total+u*length)*factor,high=(y*total-v*length+z*h+rise)*factor
   const w=Math.max(span,high*1.72)*1.055,H=w/1.72
-  const tx=(w-x*total-u*length)/2,ty=(H-y*total-z*h-v*length)/2
+  const tx=(w-x*total-u*length)/2,ty=(H-y*total-z*h-v*length+rise)/2
   function timber(j){
   const seed=h*31+b*71+l*53+j*137,cell=seed%6
   function face(matrix,A,B,end,shade,offset){
@@ -213,7 +218,8 @@ function beamArt(o){
    }
    return `<g transform="matrix(${matrix} 0 0)"><rect width="${A}" height="${B}" fill="#dbb684"/>${surface}<rect width="${A}" height="${B}" fill="${shade}" stroke="#593319" stroke-opacity=".28" stroke-width=".045"/><path d="M0 0H${A}" stroke="#fff1d2" stroke-opacity=".5" stroke-width=".075"/></g>`
   }
-  return `<g transform="translate(${tx+x*pitch*j} ${ty+y*pitch*j})">${face([u,v,x,y].join(' '),length,b,false,'#fff6df19',0)}<g transform="translate(${x*b} ${y*b})">${face([u,v,0,z].join(' '),length,h,false,'#5938214a',230)}</g>${face([x,y,0,z].join(' '),b,h,true,larch?'#ad411165':'#542d143a',0)}</g>`
+  const cross=j===2?pitch/2:j*pitch
+  return `<g data-level="${j===2?1:0}" transform="translate(${tx+x*cross} ${ty+y*cross-(j===2?rise:0)})">${face([u,v,x,y].join(' '),length,b,false,'#fff6df19',0)}<g transform="translate(${x*b} ${y*b})">${face([u,v,0,z].join(' '),length,h,false,'#5938214a',230)}</g>${face([x,y,0,z].join(' '),b,h,true,larch?'#ad411165':'#542d143a',0)}</g>`
   }
   return `<svg class="beam" role="button" data-zoom tabindex="0" aria-label="Zvětšit – ${o.n}${close?', detail čela':beam?', tři kusy':''}" viewBox="0 0 ${w} ${H}">${Array.from({length:count},(_,j)=>timber(j)).join('')}</svg>`
  }
