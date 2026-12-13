@@ -278,6 +278,7 @@ const uncommonStock=stock.replace('class="stock"','class="stock uncommon"').repl
 const regularBeams=new Set(['10x14','10x16','10x18','12x14','12x16','12x20','14x14','16x16','18x18','20x20'])
 function availability(o){
  if(o.w===0&&o.k===0&&o.l>=3&&o.l<=6&&(Math.max(o.h,o.b)<=12||regularBeams.has(o.h+'x'+o.b)))return stock
+ if(o.w===0&&o.k===0)return uncommonStock
  if(o.w===0&&o.board&&[14,18,20].includes(o.b))return uncommonStock
  return o.w===5||o.verify?'':o.k===4||o.board||o.k===3?stock:'<aside class="stock"><b>Ověřit dostupnost</b>Rozměr a množství potvrdíme na dotaz.</aside>'}
 function cards(rows){return '<div class="grid">'+rows.map(o=>'<article>'+art(o)+'<div><h3>'+o.n+'</h3><p>'+o.d+'</p>'+availability(o)+'<button data-detail="'+o.i+'">'+(o.n==='Doprava'?'Otevřít mapu dopravy':'Zobrazit detail')+' <span>→</span></button></div></article>').join('')+'</div>'}
