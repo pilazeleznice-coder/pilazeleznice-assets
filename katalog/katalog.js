@@ -161,7 +161,7 @@ function edgeDetail(o){
  <a class="primary" href="https://www.pilazeleznice.cz/konfigurator-ceny/">Spočítat cenu ↗</a><a href="https://www.pilazeleznice.cz/poptat/">Zaslat poptávku ↗</a></div></div>`
 }
 function serviceArt(o){
- if(o.n==='Sražení hran')return `<img class="roofPhoto" src="${edgePhoto}" alt="Detail fošny se sraženými podélnými hranami" width="2048" height="946" data-zoom role="button" tabindex="0" title="Zvětšit fotografii sražených hran">`
+ if(o.n==='Sražení hran')return `<img class="roofPhoto" src="${edgePhoto}" alt="Smrková fošna se čtyřmi sraženými podélnými hranami" width="1774" height="887" data-zoom role="button" tabindex="0" title="Zvětšit fotografii sražených hran">`
  if(o.n==='Pořez vlastní kulatiny')return `<img class="roofPhoto planing" src="${logPhoto}" width="946" height="2048" alt="Smrková kulatina na pile v Železnici" data-zoom role="button" tabindex="0" title="Zvětšit fotografii kulatiny">`
 if(o.n==='Impregnace dřeva')return `<img class="roofPhoto" src="${bathPhoto}" width="959" height="443" alt="Řezivo nad impregnační vanou na pile v Železnici" data-zoom role="button" tabindex="0" title="Zvětšit fotografii impregnační vany">`
 
