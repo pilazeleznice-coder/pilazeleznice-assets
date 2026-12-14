@@ -100,6 +100,7 @@ function planingDetail(o){
  <p>Hoblujeme prkna, fošny, hranoly i latě.</p>
  <h3>Jak služba probíhá?</h3>
  <p>${o.more}</p>
+ <p class="finish">Při hoblování počítejte s úběrem přibližně <strong>2–3 mm z každé hoblované strany</strong>. Když ohoblujeme dvě protilehlé strany, zmenší se příslušný rozměr celkem o 4–6 mm.</p>
  <h3>Co uvést do objednávky?</h3>
  <p>${o.t}</p>
  <table><caption>Příklad objednávky</caption>
