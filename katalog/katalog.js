@@ -134,6 +134,8 @@ function logDetail(o){
  <p>${o.t}</p>
  <h3>Jak služba probíhá?</h3><p>${o.more}</p>
  <p>Odřezky i ostatní dřevní odpad z vaší kulatiny shromažďujeme odděleně a předáme vám je společně s hotovým řezivem.</p>
+ <h3>Doplňkové služby a doprava</h3>
+ <p>K pořezu si můžete objednat také hoblování, sražení hran, zaříznutí na míru nebo impregnaci. Kulatinu si na pilu přivezete sami. Hotové řezivo vám po domluvě dovezeme až na místo určení.</p>
  <p><strong>Vše závisí na individuální domluvě.</strong></p>
  <div style="background:#e5f2db;color:#154e39;padding:18px;border-radius:18px">
  Kontaktní osoba pro pořez vlastní kulatiny
