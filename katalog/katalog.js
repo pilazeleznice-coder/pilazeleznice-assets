@@ -47,7 +47,7 @@ for(let [n,d,t] of [
 ['Sražení hran','Úprava ostrých hran řeziva.','Označte hrany, které chcete srazit.'],
 ['Zaříznutí na míru','Zkrácení řeziva na požadovanou délku.','Pošlete seznam délek a počet kusů.'],
 ['Impregnace dřeva','Řezivo do délky 12 m impregnujeme ponorem po dobu 30 minut.','Uveďte rozměry a počet kusů k impregnaci.'],
-...['2','4'].map(x=>['Pořez ze '+x+' stran','Zpracování vlastní kulatiny do průměru 75 cm včetně předání odřezků.','Dopravu kulatiny na pilu zajišťujete vy. Uveďte dřevinu, průměry, délky a požadované řezivo.']),
+['Pořez vlastní kulatiny','',''],
 ['Doprava','','']
 
 ])data.push({w:5,k:5,n,d,t})
@@ -68,8 +68,8 @@ const services=[
 ['Opracování hran','M8 28L17 19H42V55H8ZM8 28L25 10L34 2H58V39L42 55M17 19L34 2M42 19L58 2M13 34H36V49','Ostré podélné hrany trámů, prken nebo fošen seřízneme do úzké šikmé plošky.','Sražení se hodí například na přístupné hrany sloupků pergoly. Pokud bude některá hrana ve spoji, označte ji v nákresu, aby zůstala podle vašeho zadání.','Napište, které hrany chcete srazit, na kolika kusech a v jaké délce. Pomůže i jednoduchý náčrt průřezu.'],
 ['Přesná délka','M5 13H59V27H5ZM14 13V20M23 13V23M32 13V20M41 13V23M50 13V20M6 38H35V52H6ZM43 38H58V52H43ZM39 32V58','Řezivo zkrátíme na délky podle vašeho seznamu. Zaříznutí lze domluvit předem i na počkání.','Pokud z jednoho delšího kusu potřebujete více kratších dílů, uveďte délku každého hotového kusu. Při rozvržení řezů počítáme i s materiálem, který ubere pila.','Například 8 prken o délce 185 cm a 4 prkna o délce 90 cm. Přidejte průřez a dřevinu.'],
 ['Ochrana dřeva','M32 5Q15 25 15 33A17 17 0 0 0 49 33Q49 25 32 5ZM23 33Q23 40 30 42M6 41V57H58V41','Impregnujeme všechny druhy řeziva z našeho sortimentu do délky 12 m. Používáme přípravek od společnosti STACHEMA CZ s.r.o., který ředíme vodou. Impregnace pomáhá chránit dřevo před škůdci a plísněmi a dodává mu červenohnědý odstín.','Označené řezivo připravíme ze skladu nebo ho nařežeme podle Vaší objednávky. Poté ho na 30 minut ponoříme do impregnační vany, vyzvedneme a necháme okapat.','U každé položky uveďte průřez, délku a počet kusů. K řezivu, které chcete ošetřit, připište „impregnovat“.'],
-['Vlastní kulatina','M14 15Q32 0 50 15V49Q32 64 14 49ZM14 7V57M50 7V57M32 21A11 11 0 1 1 31.9 21M32 28A4 4 0 1 1 31.9 28','Z vlastní kulatiny získáte prizmu se dvěma protilehlými rovnými plochami. Další dvě strany si ponechají přirozený oblý tvar.','Přijímáme klády do průměru 75 cm. Dopravu kulatiny na pilu si zajišťujete sami. Spolu s nařezaným dřevem dostanete i odřezky.','Napište dřevinu, počet klád, jejich průměry a délky. Přidejte požadovanou vzdálenost mezi rovnými plochami.'],
-['Vlastní kulatina','M12 12H52V52H12ZM5 12H59M5 52H59M12 5V59M52 5V59M32 18A14 14 0 1 1 31.9 18M32 25A7 7 0 1 1 31.9 25','Kulatinu ořežeme ze čtyř stran a připravíme hraněné řezivo podle dohodnutého rozpisu.','Maximální průměr klády je 75 cm. Kulatinu přivezete na pilu po domluvě. Výsledné rozměry závisí na průměru a tvaru klád. Odřezky předáme spolu s řezivem.','Uveďte dřevinu, počet, průměry a délky klád. Přiložte seznam požadovaných průřezů, délek a kusů.'],
+['Vlastní kulatina','','Vaši kulatinu nařežeme ze dvou nebo čtyř stran na trámy, fošny a další konstrukční řezivo pro stavbu domu či pergoly. Připravíme také truhlářské fošny na výrobu stolů, lavic a dalšího nábytku.','Po předchozí domluvě přivezete kulatinu k nám na pilu. Zpracujeme ji podle vašeho rozpisu, jakmile nám to vytížení pily dovolí. Počítejte proto s delší dobou zpracování.','U každé klády změřte průměr a délku. Spolu s kulatinou nám předejte naměřené údaje a rozpis požadovaného řeziva včetně rozměrů a počtu kusů.'],
+
 ['Rozvoz řeziva','M4 23H36V43H22M10 43H4V23M36 28H48L59 38V43H54M42 43H36M42 29V37H57M16 37A6 6 0 1 1 15.9 37M48 37A6 6 0 1 1 47.9 37M5 17H46M5 11H46','Řezivo rozvážíme autem s přívěsem nebo traktorem s vlekem. Zadejte adresu do mapy a zjistěte orientační cenu dopravy.','Autem s přívěsem (B+E) vozíme řezivo do délky 9 m. Počítejte s ruční vykládkou. Traktorem s vlekem dopravíme dlouhé trámy a větší zakázky. Podle přístupu lze domluvit vykládku čelním nakladačem.','Do poptávky uveďte adresu, objem řeziva, délku nejdelšího kusu a možnosti vykládky.']
 
 ]
@@ -125,7 +125,25 @@ function impregnationDetail(o){
  <div class="price"><div><strong>Jak impregnaci objednat?</strong>V konfigurátoru vyberte impregnaci v sekci <b>Doplňkové služby</b> nebo ji uveďte přímo v poptávce.</div>
  <a class="primary" href="https://www.pilazeleznice.cz/konfigurator-ceny/">Spočítat cenu ↗</a><a href="https://www.pilazeleznice.cz/poptat/">Zaslat poptávku ↗</a></div></div>`
 }
+const logPhoto=base+'kulatina-porez.webp'
+function logDetail(o){
+ return `<div class="order"><h2>${o.n}</h2>${serviceArt(o)}
+ <p>${o.d}</p>
+ <h3>Jak kulatinu připravit?</h3>
+ <p>Než kulatinu přivezete, stromy pokácejte, odvětvěte a kmeny zkraťte na požadované délky. <strong>Maximální průměr klády je 75 cm.</strong></p>
+ <p>${o.t}</p>
+ <h3>Jak služba probíhá?</h3><p>${o.more}</p>
+ <p>Odřezky i ostatní dřevní odpad z vaší kulatiny shromažďujeme odděleně a předáme vám je společně s hotovým řezivem.</p>
+ <p><strong>Vše závisí na individuální domluvě.</strong></p>
+ <div style="background:#e5f2db;color:#154e39;padding:18px;border-radius:18px">
+ Kontaktní osoba pro pořez vlastní kulatiny
+ <a href="tel:+420773969112" style="display:flex;align-items:center;gap:14px;color:#154e39;text-decoration:none;margin-top:10px">
+ <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.59a1 1 0 0 1-.25 1.01z"/></svg>
+ <b>Pavel Fidrmuc<br><u>+420 773 969 112</u></b></a></div>
+ <div class="price"> <a class="primary" href="https://www.pilazeleznice.cz/konfigurator-ceny/">Spočítat cenu ↗</a><a href="https://www.pilazeleznice.cz/poptat/">Zaslat poptávku ↗</a></div></div>`
+}
 function serviceArt(o){
+ if(o.n==='Pořez vlastní kulatiny')return `<img class="roofPhoto planing" src="${logPhoto}" width="946" height="2048" alt="Smrková kulatina na pile v Železnici" data-zoom role="button" tabindex="0" title="Zvětšit fotografii kulatiny">`
 if(o.n==='Impregnace dřeva')return `<img class="roofPhoto" src="${bathPhoto}" width="959" height="443" alt="Řezivo nad impregnační vanou na pile v Železnici" data-zoom role="button" tabindex="0" title="Zvětšit fotografii impregnační vany">`
 
  if(o.n==='Hoblování')return `<img class="roofPhoto planing" src="${planingPhoto}" width="946" height="2048" alt="Hoblované dřevěné trámy na pile" data-zoom role="button" tabindex="0" title="Zvětšit fotografii hoblovaných trámů">`
@@ -424,11 +442,11 @@ function delivery(o){
  dlg.addEventListener('close',()=>{dlg.classList.remove('delivery');info.innerHTML=''},{once:true})
  dlg.showModal();dlg.scrollTop=0
 }
-function detail(i){if(data[i].n==='Doprava')return delivery(data[i]);let {w,n,d,t}=data[i];info.innerHTML=n==='Impregnace dřeva'?impregnationDetail(data[i]):n==='Hoblování'?planingDetail(data[i]):n==='Výroba na zakázku'?customOrder(data[i]):W[w]+' · '+data[i].group+'<h2>'+n+'</h2>'+art(data[i])+availability(data[i])+'<p>'+d+'</p>'+(w===5?'<strong>Jak služba probíhá</strong><p>'+data[i].more+'</p>':'')+'<strong>Co uvést do poptávky</strong><p>'+t+'</p><div class="price"><div><strong>Chcete znát přibližnou cenu?</strong>Podívejte se do našeho konfigurátoru nebo nám zašlete poptávku.</div><a class="primary" href="https://www.pilazeleznice.cz/konfigurator-ceny/">Spočítat cenu ↗</a><a href="https://www.pilazeleznice.cz/poptat/">Zaslat poptávku ↗</a></div>';const dlg=root.querySelector('dialog');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');root.querySelector('dialog').scrollTop=0}
+function detail(i){if(data[i].n==='Doprava')return delivery(data[i]);let {w,n,d,t}=data[i];info.innerHTML=n==='Pořez vlastní kulatiny'?logDetail(data[i]):n==='Impregnace dřeva'?impregnationDetail(data[i]):n==='Hoblování'?planingDetail(data[i]):n==='Výroba na zakázku'?customOrder(data[i]):W[w]+' · '+data[i].group+'<h2>'+n+'</h2>'+art(data[i])+availability(data[i])+'<p>'+d+'</p>'+(w===5?'<strong>Jak služba probíhá</strong><p>'+data[i].more+'</p>':'')+'<strong>Co uvést do poptávky</strong><p>'+t+'</p><div class="price"><div><strong>Chcete znát přibližnou cenu?</strong>Podívejte se do našeho konfigurátoru nebo nám zašlete poptávku.</div><a class="primary" href="https://www.pilazeleznice.cz/konfigurator-ceny/">Spočítat cenu ↗</a><a href="https://www.pilazeleznice.cz/poptat/">Zaslat poptávku ↗</a></div>';const dlg=root.querySelector('dialog');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');root.querySelector('dialog').scrollTop=0}
 
 const ld=document.createElement('script')
 ld.type='application/ld+json'
-ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name:'Sortiment a služby Pily Železnice',inLanguage:'cs',mainEntity:{'@type':'ItemList',itemListElement:data.map((o,i)=>({'@type':'ListItem',position:i+1,item:o.w===5?{'@type':'Service',name:o.n,description:o.d+' '+o.more,...(o.n==='Výroba na zakázku'?{image:roofPhoto}:o.n==='Hoblování'?{image:planingPhoto}:o.n==='Impregnace dřeva'?{image:bathPhoto}:{}),provider:{'@type':'Organization',name:'Pila Železnice'}}:{'@type':'Product',name:W[o.w]+' – '+o.group+' – '+o.n,description:o.d,material:W[o.w],category:o.group}}))}})
+ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name:'Sortiment a služby Pily Železnice',inLanguage:'cs',mainEntity:{'@type':'ItemList',itemListElement:data.map((o,i)=>({'@type':'ListItem',position:i+1,item:o.w===5?{'@type':'Service',name:o.n,description:o.d+' '+o.more,...(o.n==='Pořez vlastní kulatiny'?{image:logPhoto}:o.n==='Výroba na zakázku'?{image:roofPhoto}:o.n==='Hoblování'?{image:planingPhoto}:o.n==='Impregnace dřeva'?{image:bathPhoto}:{}),provider:{'@type':'Organization',name:'Pila Železnice'}}:{'@type':'Product',name:W[o.w]+' – '+o.group+' – '+o.n,description:o.d,material:W[o.w],category:o.group}}))}})
 document.head.append(ld)
 if(typeof location!=='undefined'&&location.hostname==='katalog-pila-zeleznice.vercel.app'&&location.hash==='#doprava')delivery(data.find(o=>o.n==='Doprava'))
 
