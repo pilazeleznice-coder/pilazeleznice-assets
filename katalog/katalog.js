@@ -532,34 +532,78 @@ function beamFilters(){
   if(s.selectedOptions[0]?.disabled)s.value=''
  }
 }
-const purposes=[
- ['Pergola',['pergola','pergoly','pergolu','pergole','pristresek','pristresku','altan'],o=>o.k===0||o.k===1&&!o.live&&o.w<2,['Výroba na zakázku','Hoblování','Impregnace dřeva']],
- ['Plot',['plot','ploty','plotu','plotovky','oploceni'],o=>o.k===2||o.k===3,['Zaříznutí na míru','Sražení hran','Hoblování']],
- ['Střecha',['strecha','strechy','strechu','krov','krovy','vazba','vazby'],o=>[0,2,3].includes(o.k),['Výroba na zakázku','Impregnace dřeva','Doprava']],
- ['Vyvýšený záhon',['zahon','zahony','zahonu','zahonky','vyvyseny','vyvysene'],o=>o.k===1&&!o.live||o.k===2,['Zaříznutí na míru','Hoblování']],
- ['Stůl',['stul','stoly','stolu','deska stolu','nabytek','lavice'],o=>o.k===1&&o.live,['Pořez vlastní kulatiny','Hoblování']],
- ['Vlastní kulatina',['vlastni les','mam vlastni les','vlastni kulatina','kulatina','kulatinu','klada','klady','porez'],()=>false,['Pořez vlastní kulatiny']],
- ['Doprava',['dovoz','rozvoz','doprava','dopravu','dovezt'],()=>false,['Doprava']],
- ['Topení',['topeni','palivo','zatop','otop','kamna'],o=>o.k===4,['Doprava']]
+const useTypes={T:o=>o.k===0,F:o=>o.k===1&&!o.live,J:o=>o.k===1&&o.live,P:o=>o.k===2,L:o=>o.k===3,O:o=>o.k===4}
+const useServices={V:'Výroba na zakázku',H:'Hoblování',I:'Impregnace dřeva',K:'Pořez vlastní kulatiny',D:'Doprava',S:'Sražení hran',Z:'Zaříznutí na míru'}
+const useRows=[
+["Pergola","pergoly,pergolu,pergole,pergolou","TF","VHI","Trámy na sloupky a nosníky, fošny na další prvky podle projektu."],
+["Altán","altány,altánu,altánek,altánku,zahradní altán","TFP","VHI","Trámy na kostru altánu, prkna na výplně a fošny na lavice."],
+["Přístřešek","přístřešky,přístřešku,zastřešení,stříška,stříšku","TFP","VID","Trámy na konstrukci a prkna na opláštění. Rozměry vybírejte podle projektu."],
+["Přístřešek na auto","přístřešek pro auto,přístřešek na automobil,přístřešek na dvě auta,přístřešek na auta,carport,garážové stání,kryté stání,stání pro auto,stání na auto","TFL","VID","Na sloupky a nosníky vybírejte trámy podle projektu, na laťování střechy latě."],
+["Přístřešek na dřevo","dřevník,dřevníku,dřevníky,přístřešek na palivo,sklad dřeva,stojan na dřevo","TPL","VZD","Trámy na rám, prkna nebo latě na vzdušné bočnice."],
+["Zahradní domek","zahradní domeček,zahradní domky,zahradního domku,domek na nářadí,zahradní chatka,chatku,domek,domku","TPF","VZD","Trámy na rám a prkna na stěny. Rozměry podlahy a střechy uveďte zvlášť."],
+["Kůlna","kůlnu,kůlny,kolna,kolnu,kůlnička,bouda na nářadí,stodola,stodolu,stodoly","TPL","VZD","Trámy na kostru, prkna na stěny a latě na laťování."],
+["Garáž","garáže,garáži,dílna,dílnu,dílny","TPF","VHD","Trámy a fošny podle výkresu konstrukce, prkna na opláštění."],
+["Terasa","terasy,terasu,terase,terasová podlaha,terasové,terasová,paluba,venkovní podlaha","FP","HSZ","Pro pochozí plochu vybírejte ohraněné fošny nebo prkna. V poptávce uveďte venkovní použití a požadovaný povrch."],
+["Podbití","podbití střechy,podbití přesahu,podhled,podhledy,podhledů,podbití krovu","PL","HSZ","Prkna na pohledovou plochu a latě na rošt. Uveďte, kterou stranu máme ohoblovat."],
+["Bednění","bednění střechy,záklop,záklopy,záklop střechy,šalování,šalunk,šalunky,bednit","PF","ZVD","Prkna a fošny na bednění. Připište, zda jde o záklop střechy, nebo o bednění pro betonáž."],
+["Střecha","střechy,střechu,střeše,krov,krovy,krovu,vazba,vazby,vazbu,vazba střechy,střešní vazba","TPL","VID","Trámy na krov, prkna na bednění a střešní latě na laťování. Rozměry vybírejte podle projektu."],
+["Krokve","krokev,krokví,vaznice,pozednice,pozednici,kleštiny,střešní nosníky","TF","VID","K poptávce přiložte rozpis jednotlivých prvků krovu podle projektu."],
+["Laťování","latění,laťování střechy,kontralatě,střešní latě,střešní lať","L","ZID","Střešní latě vybírejte podle rozpisu střechy a požadovaných délek."],
+["Strop","stropu,stropy,stropní trámy,stropnice,trámový strop","TP","VHD","Trámy podle projektu a prkna na záklop. U pohledových trámů označte strany k hoblování."],
+["Podlaha","podlahu,podlahy,podlahová,podlahové,půdní podlaha","PF","HSZ","Prkna a fošny na podlahu. Uveďte požadovanou vlhkost a cílovou tloušťku po hoblování."],
+["Obklad","obklady,obložení,obložení stěn,opláštění,fasáda,fasádu,fasády,dřevěná fasáda","PL","HSZ","Prkna na obklad a latě na rošt. Doplňte šířku prken a pohledovou stranu."],
+["Plot","ploty,plotu,plotem,plotovky,plotovka,plotovek,oplocení,plaňky,plaňkový plot","PL","ZSH","Prkna na plotovky a latě na výplň. Délku můžete upřesnit při zaříznutí na míru."],
+["Branka","branku,branky,brána,bránu,vrata,vrátek,vrátka,plotová branka","PL","ZHS","Prkna a latě na výplň. Napište šířku, délku a počet kusů."],
+["Zástěna","zástěnu,zástěny,paraván,clona,clonu,mříž,mřížka,treláž","LP","ZHS","Latě na mřížku nebo prkna na plnou pohledovou výplň."],
+["Vyvýšený záhon","záhon,záhony,záhonu,záhonky,záhonek,vyvýšené záhony,vyvýšeného záhonu,vyvýšený,vyvýšené","FP","ZH","Ohraněné fošny a prkna na bočnice záhonu. Uveďte délky obou stran a počet řad."],
+["Truhlík","truhlíky,truhlíku,květináč,květináče,květinový truhlík,pařeniště","PF","ZHS","Prkna a fošny na bočnice. Doplňte vnější rozměry a počet kusů."],
+["Kompostér","kompostéry,kompostéru,kompost,kompostu,kompostoviště","PL","ZHD","Prkna nebo latě na prodyšné stěny kompostéru."],
+["Psí bouda","psí boudu,psí boudy,bouda pro psa,boudu pro psa,kotec,kotce,kotec pro psa","PL","ZHS","Prkna na stěny a latě na rám. Uveďte, které plochy mají být hladké."],
+["Kurník","kurníku,králíkárna,králíkárnu,voliéra,voliéru,krmelec,krmítko","PL","ZHS","Prkna na stěny a latě na menší rámové prvky."],
+["Zahradní nábytek","venkovní nábytek,zahradní sezení,posezení,zahradní lavice,zahradní stůl,lavička,lavičku,lavičky,lavice,lavičce","FPJ","HSZ","Fošny na sedáky a stolové desky, prkna na opěradla. Upřesněte finální rozměry a povrch."],
+["Stůl","stoly,stolu,deska stolu,stolová deska,stolní deska,jídelní stůl,konferenční stolek,stolek,stolku","JF","KHZ","Fošny na stolovou desku. Uveďte, zda chcete zachovat přírodní okraj, a ověřte vlhkost řeziva."],
+["Nábytek","nábytku,postel,postele,skříň,skříně,komoda,komodu,židle,židli,truhla,truhlu","JFP","KHZ","Truhlářské fošny a prkna na díly nábytku. Před objednáním ověřte vlhkost a dostupné šířky."],
+["Police","police na zeď,polici,polička,poličky,poličku,regál,regály,regálu,knihovna,knihovnu","PF","HSZ","Prkna a fošny na police. Uveďte hloubku, délku a počet dílů."],
+["Pracovní stůl","ponk,ponku,pracovní deska,pracovní desku,dílenský stůl,hoblice","FTJ","HZV","Fošny na pracovní plochu, hranoly na podnož. Uveďte cílový rozměr po opracování."],
+["Schody","schodiště,schodnice,schod,stupně,nášlapy,schodišťové stupně","FJ","VHZ","Na stupně vybírejte fošny podle projektu. Uveďte požadovaný rozměr po hoblování."],
+["Pískoviště","pískovišti,dětské pískoviště","FP","HSZ","Fošny na bočnice a prkna na sedací lem. Upřesněte úpravu povrchu a hran."],
+["Bedna","bedny,bednu,bedýnka,bedýnky,paleta,palety,přepravka,přepravky","PL","ZVD","Prkna a latě na obaly. U opakované výroby pošlete rozpis na jeden kus a celkový počet."],
+["Vlastní kulatina","vlastní les,mám vlastní les,vlastní dřevo,vlastní kulatinu,kulatina,kulatinu,kláda,klády,pořez,pořez kulatiny,kmeny,kmen,rozřezání klád","","K",""],
+["Doprava","dovoz,rozvoz,dopravu,dovézt,odvoz řeziva,doručení,dodání řeziva","","D",""],
+["Topení","palivo,zátop,otop,kamna,krb,do krbu,do kamen,palivové dřevo,dřevo na topení,podpal","O","D","Odřezky z výroby nabízíme v balících."]
 ]
+const projectTips=Object.fromEntries(useRows.map(([name,,,,tip])=>[name,tip]))
+const purposes=useRows.map(([name,aliases,types,services])=>{
+ const matches=[...types].map(type=>useTypes[type])
+ return [name,[...new Set([name,...aliases.split(',')].map(norm))],o=>matches.some(match=>match(o)),[...services].map(key=>useServices[key])]
+})
+const useTerms=purposes.flatMap(p=>p[1].map(key=>({p,parts:key.split(' ')}))).sort((a,b)=>b.parts.length-a.parts.length)
+const ignoreUse=new Set('na pro do z ze a k ke u pod nad mam chci potrebuji hledam stavim stavet postavit vyrobit stavba stavbu vyroba vyrobu drevo rezivo material dreveny drevenou drevene drevena drevenych zahradni zahradniho venkovni nove novou novy vlastni deska'.split(' '))
 function searchPlan(input){
- const words=tidy(input.trim()).split(/\s+/)
- const purpose=purposes.find(([,keys])=>keys.some(k=>k.includes(' ')?words.join(' ')===k:words.some(t=>t.length>=3&&k.startsWith(t))))
- if(!purpose)return {words}
- const rest=words.filter(t=>t&&!['na','pro','do','z','ze','mam','vlastni','les','drevo','rezivo','stavba','stavbu','deska'].includes(t)&&!purpose[1].some(k=>t.length>=3&&k.startsWith(t)))
- return {purpose,words:rest}
+ const words=tidy(input.trim().replace(/[?!;:]/g,' ')).trim().split(/\s+/)
+ const end=words.length-1
+ let pick
+ for(const {p,parts} of useTerms){
+  for(let i=0;i+parts.length<=words.length;i++){
+   let exact=true
+   if(!parts.every((word,j)=>{
+    const t=words[i+j]
+    if(t===word)return true
+    exact=false
+    return i+j===end&&t.length>=3&&word.startsWith(t)
+   }))continue
+   const score=parts.length*2+Number(exact)
+   if(!pick||score>pick.score)pick={purpose:p,start:i,len:parts.length,score}
+  }
+ }
+ if(!pick)return {words}
+ const replacements={smrku:'smrk',modrinu:'modrin',dubu:'dub',borovice:'borovice',hranol:'tram',hranoly:'tram',tramy:'tram',fosny:'fosn',latky:'late'}
+ const rest=words.filter((t,i)=>(i<pick.start||i>=pick.start+pick.len)&&!ignoreUse.has(t)&&!pick.purpose[1].includes(t)).map(t=>Object.hasOwn(replacements,t)?replacements[t]:t)
+ return {purpose:pick.purpose,words:rest}
 }
 function searchMatches(o,plan){
  if(plan.purpose&&!(o.w===5?plan.purpose[3].includes(o.n):plan.purpose[2](o)))return false
  return plan.words.every(t=>t.includes('x')||/^\d/.test(t)?o.search.split(/\s+/).some(part=>part===t||part.startsWith(t+'x')||part===t+'cm'||part===t+'m'):o.search.includes(t))
-}
-const projectTips={
- 'Pergola':'Trámy na sloupky a nosníky, ohraněné fošny na další prvky pergoly. Průřezy a délky vybírejte podle projektu.',
- 'Plot':'Prkna na plotovky a latě na výplň. Délku můžete upřesnit při zaříznutí na míru.',
- 'Střecha':'Trámy na krov, prkna na bednění a střešní latě na laťování. Rozměry vybírejte podle projektu.',
- 'Vyvýšený záhon':'Ohraněné fošny a prkna na bočnice záhonu. Výběr můžete zúžit podle dřeviny a délky.',
- 'Stůl':'Neohraněné fošny na stolovou desku. Před objednáním si ověřte vlhkost a dostupné šířky.',
- 'Topení':'Odřezky z výroby nabízíme v balících.'
 }
 const hints=document.createElement('div')
 hints.className='quickMatches'
