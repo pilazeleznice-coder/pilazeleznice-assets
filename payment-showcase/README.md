@@ -19,3 +19,6 @@ Upravit payment-showcase/widget.js nebo assets, commitnout a pushnout do main. G
 ## Návrat a závady
 
 Odstraňte krátký skript z Webnode a vraťte předchozí HTML, nebo vraťte poslední commit a nechte Vercel znovu nasadit. Staré CDN odkazy Webnode vracely 403. Nové soubory jsou hostované v témže Vercel projektu. Při chybě kontrolujte HTTP status widget.js a assets, ochranu nasazení, konzoli a poslední Git commit. Widget nepotřebuje API, přihlášení ani tajné hodnoty. Neprovádí platby a nenačítá Google hodnocení.
+
+## Celé FAQ a patička jedním skriptem
+Pro úplnou náhradu původního společného bloku použijte footer-webnode.html. Smažte celý původní blok od prvního style s #pz-footer-bundle po závěrečný script a na stejné místo vložte pouze tento krátký kód. Odeberte také samostatný widget.js, pokud byl přidán. footer.js obsahuje všech 25 původních otázek, sociální sítě, kontakty, odsazení od menu, copyright, cookies a bannery Firmy.cz/Mapy.com. Sám načte widget.js s opravenými platebními logy. Zdroj vychází z dodaného Vložený text.txt. Náhled: /footer-preview.html. Starý blok je záloha; nedávejte jej současně s footer.js. Google recenzní banner v dodaném podkladu nebyl a není přidáván.
