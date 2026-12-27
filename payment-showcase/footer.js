@@ -67,6 +67,10 @@ const mount = () => {
   else init();
 })();
 
+ const map = document.createElement('script');
+ map.src = new URL('mapa-web.js', base).href;
+ document.body.appendChild(map);
+
  const payments = document.createElement('script');
  payments.src = new URL('widget.js', base).href;
  payments.defer = true;
