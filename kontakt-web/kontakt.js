@@ -392,6 +392,12 @@ const contactRows = [
       const hero=[...area.children].find(el=>el.matches('section.s-hc,section.s-hh'));
       if(hero)hero.after(host);else area.prepend(host);
     }
+    // Hide only the original contact-page title banner after successful mounting.
+    if(!preview && host.isConnected){
+      const hero=[...area.children].find(el=>el.matches('section.s-hc.s-hc-claim-box') &&
+        el.querySelector('h1')?.textContent.trim().replace(/\s+/g,' ').toLowerCase()==='kontaktujte nás');
+      if(hero)hero.style.setProperty('display','none','important');
+    }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
