@@ -429,10 +429,17 @@ const contactRows = [
       const hero=[...area.children].find(el=>el.matches('section.s-hc,section.s-hh'));
       if(hero)hero.after(host);else area.prepend(host);
     }
-    // Hide only the original contact-page title banner after successful mounting.
+    // Hide only the replaced Webnode contact hero after successful mounting.
     if(!preview && host.isConnected){
-      const hero=[...area.children].find(el=>el.matches('section.s-hc.s-hc-claim-box') &&
-        el.querySelector('h1')?.textContent.trim().replace(/\s+/g,' ').toLowerCase()==='kontaktujte nás');
+      const preceding=[...area.children].slice(0,[...area.children].indexOf(host));
+      const hero=preceding.find(el=>{
+        const title=el.querySelector('h1')?.textContent.trim().replace(/\s+/g,' ').toLowerCase();
+        if(el.matches('section.s-hc.s-hc-claim-box') && title==='kontaktujte nás')return true;
+        // Webnode retains a half-height claim section even after its image and text are removed.
+        return location.pathname.replace(/\/$/,'')==='/kontakt' &&
+          el.matches('section.s-hc.s-hc-claim.wnd-hh-50') && title==='' &&
+          !el.textContent.trim() && !el.querySelector('img,picture,video,iframe,canvas,svg,a,button,input,form,.b-html,.wnd-background-image');
+      });
       if(hero)hero.style.setProperty('display','none','important');
     }
   }
