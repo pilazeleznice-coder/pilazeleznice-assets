@@ -2,7 +2,7 @@
 'use strict';
 const base = new URL('.',document.currentScript.src);
 function init(){
-if(location.hostname.endsWith('pilazeleznice.cz') && !/^\/(spoluprace-partneri|zkouska)\/?$/.test(location.pathname))return;
+if(location.hostname.endsWith('pilazeleznice.cz') && !/^\/(nasi-partneri|spoluprace-partneri|zkouska)\/?$/.test(location.pathname))return;
 if(new URLSearchParams(location.search).get('webnode')==='1'||document.getElementById('pz-spoluprace'))return;
 const area=document.querySelector('main.l-m > .sw > .sw-c');
 if(!area)return;
@@ -122,7 +122,7 @@ show(0);
 for(const el of area.children){
  if(!el.matches('section.s-hc,section.s-basic')||el.querySelector('#mapa-pily,#pz-footer-bundle'))continue;
  const heading=el.querySelector('h1,h2')?.textContent.trim()||'';
- if(el.matches('.s-hc') && (/^(spolupráce|zkouška)$/i.test(heading)||(!el.textContent.trim()&&!el.querySelector('img,video,iframe,button,a')))||el.matches('.s-basic') && (/^(tesařství hyršal|zkouška)$/i.test(heading)||el.querySelector('a[href*="tesarstvi-hyrsal"]')||!el.textContent.trim()&&!el.querySelector('img,video,iframe,button,a,form'))){
+ if(el.matches('.s-hc') && (/^(naši partneři|spolupráce|zkouška)$/i.test(heading)||(!el.textContent.trim()&&!el.querySelector('img,video,iframe,button,a')))||el.matches('.s-basic') && (/^(tesařství hyršal|zkouška)$/i.test(heading)||el.querySelector('a[href*="tesarstvi-hyrsal"]')||!el.textContent.trim()&&!el.querySelector('img,video,iframe,button,a,form'))){
  el.style.setProperty('display','none','important');
  }
 }
